@@ -1,0 +1,37 @@
+.project-page h1{font-size:clamp(30px,3.2vw,42px);line-height:1.09;letter-spacing:-.043em;margin:0 0 18px;text-wrap:balance}
+.project-top{align-items:center;padding:clamp(22px,3vw,42px);gap:4%}
+.project-label{letter-spacing:.075em;line-height:1.65}
+.project-desc{color:#233f39;font-size:17px;line-height:1.58}
+.approach,.story p{font-size:15px;line-height:1.69}
+.approach,.explain p+p{margin-top:12px}
+.project-copy .action{margin-top:21px}
+.story{--pad:clamp(22px,3vw,42px)}
+.route,.step,.closing,.references{padding:30px var(--pad)}
+.route{display:flex;gap:12px 34px;background:#172e2b;color:white;flex-wrap:wrap;padding-block:16px}
+.route a{font-size:14px;font-weight:600;display:flex;gap:11px;align-items:center}
+.route b,.step h2 span{font:600 13px ui-monospace,monospace;color:#92dfbe}
+.route a:hover{color:var(--accent)}
+.step{border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.step h2,.closing h2{font-size:clamp(22px,2vw,27px);display:flex;gap:14px;align-items:center;margin-bottom:19px;letter-spacing:-.03em}
+.step h2 span{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:#e6f4ec;color:#14604f}
+.split,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 4%;align-items:start}
+.stack .explain,.closing p{max-width:83ch}
+.stack .pair{margin-top:20px}
+.step .reading,.story figcaption,.story .figure-caption,.project-top .art-caption{font-size:13px;color:#49615a;margin-top:8px;line-height:1.55}
+.stack .reading{border-left:3px solid #5ba58d;margin-top:18px;padding-left:16px;font-size:15px;max-width:90ch}
+.story video{display:block;width:100%;border-radius:10px;background:#172827}
+.story .image-button{width:100%}
+.schematic-view{height:240px;background:black}
+.story .pid-flow,.test-table{margin-top:0}
+.test-table th{color:#32594d}
+.test-table td,.test-table th{padding:9px 6px}
+.test-table tr:nth-child(even){background:#f5f8f6}
+.closing{background:#edf6f1}
+.closing h2{font-size:21px;margin-bottom:8px}
+.closing p{color:#264c40}
+.references p{margin:0;font-size:13px;color:#526764}
+.references p+p{margin-top:7px}
+.references b{color:var(--ink);margin-right:8px}
+.references a{color:var(--green);text-decoration:underline}
+.audio-panel h4{margin:0}
+@media(max-width:850px){.project-top,.split,.pair{grid-template-columns:minmax(0,1fr);gap:20px}.route{flex-direction:column;gap:10px}.project-page .artbox{width:100%}.story{--pad:20px}.step{padding-block:24px}.project-desc{font-size:16px}.test-table th{font-size:10px;letter-spacing:0}.test-table td,.test-table th{padding:7px 3px}.story .drone-table td,.story .drone-table th{font-size:10px}.route a{padding:4px 0}.story .image-button img{min-width:0}}
