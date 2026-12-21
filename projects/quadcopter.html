@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A quadcopter flight controller was built around an AVR32DA28 microcontroller. Embedded C firmware processed inertial sensor data and adjusted four motor commands using PID feedback. A Bluetooth link carried telemetry and remote commands.">
+<meta name="theme-color" content="#f6f7f5">
+<title>Microcontroller-based quadcopter | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="quadcopter">
+<div class="project-top">
+<div class="project-copy">
+<div class="project-label">Embedded systems · Academic team project · 2026</div>
+<h3>Microcontroller-based quadcopter</h3>
+<p class="project-desc">A quadcopter flight controller was built around an AVR32DA28 microcontroller. Embedded C firmware processed inertial sensor data and adjusted four motor commands using PID feedback. A Bluetooth link carried telemetry and remote commands.</p>
+<div class="tagrow">
+<span class="tag">AVR32DA28</span><span class="tag">Embedded C</span><span class="tag">I²C</span><span class="tag">UART</span><span class="tag">PWM</span><span class="tag">PID</span>
+</div>
+</div>
+<figure class="artbox"><button type="button" class="image-button zoom main-project-image photo" data-caption="Quadcopter, pictured in the Microcontroller Programming report." aria-label="Enlarge Built quadcopter from the project report"><img src="../images/quadcopter-07.jpg" alt="Built quadcopter from the project report"><span class="view-hint">Enlarge ↗</span></button><figcaption class="art-caption">Quadcopter with 3D-printed structural components (shown in white and pink), pictured in the Microcontroller Programming report.</figcaption></figure>
+</div>
+<div class="metrics">
+<div class="metric">
+<strong>4</strong><span>Brushless motors</span>
+</div>
+<div class="metric">
+<strong>50 Hz</strong><span>ESC command PWM</span>
+</div>
+<div class="metric">
+<strong>3 axes</strong><span>Pitch, roll and yaw feedback</span>
+</div>
+</div>
+<div class="details">
+<div class="details-grid">
+<div>
+<h4>Hardware and firmware integration</h4>
+<ul>
+<li>Integrated AVR32DA28 with an MPU6050 IMU over I²C and an HC-05 Bluetooth module over UART.</li>
+<li>Configured timer-generated PWM signals for the four ESC motor inputs.</li>
+<li>Implemented PID compensation from inertial data and motor mixing for pitch, roll and yaw.</li>
+<li>Established two-way wireless telemetry and tested remote orientation and throttle commands.</li>
+<li>Integrated battery power, 5 V regulation and commercial motor-control hardware.</li>
+</ul>
+</div>
+<div>
+<h4>Electrical architecture</h4>
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 1: MCU, four-channel ESC, IMU, Bluetooth module and power architecture." aria-label="Enlarge Quadcopter system interconnection diagram"><img src="../images/quadcopter-19.png" alt="Quadcopter system interconnection diagram"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Figure 1: MCU, four-channel ESC, IMU, Bluetooth module and power architecture.</figcaption></figure>
+</div>
+</div>
+<div class="robot-results">
+<h4>Static motor-response testing</h4>
+<table class="test-table drone-table">
+<thead><tr>
+<th>Manual orientation</th>
+<th>M1 (µs)</th>
+<th>M2 (µs)</th>
+<th>M3 (µs)</th>
+<th>M4 (µs)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Level</td>
+<td>1070</td>
+<td>1070</td>
+<td>1070</td>
+<td>1070</td>
+</tr>
+<tr>
+<td>Pitch +15°</td>
+<td>1079</td>
+<td>1079</td>
+<td>1061</td>
+<td>1061</td>
+</tr>
+<tr>
+<td>Roll +15°</td>
+<td>1079</td>
+<td>1061</td>
+<td>1079</td>
+<td>1061</td>
+</tr>
+</tbody>
+</table>
+<p class="figure-caption">Selected values from Table 2, base throttle 1070 µs.</p>
+<p class="result-summary">Static tests verified that the controller adjusted individual motor PWM outputs in the expected direction as the drone was tilted. Yaw compensation and wireless command handling were also verified.</p>
+</div>
+<div class="technical-note">
+<strong>Results and limitations:</strong> Static tests confirmed sensor communication, wireless telemetry and directional motor compensation. Stable free flight was not achieved; further PID tuning, anti-windup refinement and vibration mitigation were needed.</div>
+<p class="source">Source: Drone, Microcontroller Programming (1TE663), Uppsala University, March 2026. Report cover photograph, Figure 1 and Table 2. Joint academic project.</p>
+</div></article><a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt=""><p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A modular calculator was implemented in VHDL on an FPGA. It supports signed addition and subtraction, chained calculations, a matrix keypad and a multiplexed four-digit display.">
+<meta name="theme-color" content="#f6f7f5">
+<title>FPGA calculator in VHDL | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="digital"><div class="project-top">
+<div class="project-copy">
+<div class="project-label">Digital hardware <span>·</span> Academic team project <span>·</span> 2026</div>
+<h3>FPGA calculator in VHDL</h3>
+<p class="project-desc">A modular calculator was implemented in VHDL on an FPGA. It supports signed addition and subtraction, chained calculations, a matrix keypad and a multiplexed four-digit display.</p>
+<div class="tagrow">
+<span class="tag">VHDL</span><span class="tag">Intel Quartus</span><span class="tag">ModelSim</span><span class="tag">SignalTap</span><span class="tag">FPGA</span>
+</div>
+</div>
+<figure class="artbox"><div class="rtl-board" aria-label="Calculator architecture: keypad input subsystem to central finite state machine and signed ALU, followed by BCD converter and display controller">
+<div class="rtl-line"><div class="block">4 × 4 matrix keypad<small>Scan + keypress events</small>
+</div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="rtl-line">
+<div class="block core">Calculator core<small>FSM · Operand registers</small>
+</div>
+<span class="side-arrow" aria-hidden="true">↔</span><div class="block">Signed ALU<small>16-bit arithmetic</small>
+</div>
+</div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="rtl-line">
+<div class="block">Binary-to-BCD<small>Double dabble</small>
+</div>
+<span class="side-arrow" aria-hidden="true">→</span><div class="block">Display controller<small>Four-digit 7-segment</small>
+</div>
+</div>
+</div>
+<figcaption class="art-caption">Simplified system architecture, redrawn from final VHDL implementation.</figcaption></figure>
+</div>
+<div class="metrics">
+<div class="metric">
+<strong>50 MHz</strong><span>System clock</span>
+</div>
+<div class="metric">
+<strong>16-bit</strong><span>Signed ALU</span>
+</div>
+<div class="metric">
+<strong>FPGA</strong><span>Tested on hardware</span>
+</div>
+</div>
+<div class="details">
+<div class="details-grid">
+<div>
+<h4>Implementation and verification</h4>
+<ul>
+<li>Modular RTL entities, structural integration and synchronous finite-state control.</li>
+<li>Keypad scanning, edge detection, signed arithmetic and overflow handling.</li>
+<li>Binary-to-BCD conversion and multiplexed seven-segment display.</li>
+<li>ModelSim simulation and on-chip SignalTap logic analysis.</li>
+</ul>
+</div>
+<div>
+<h4>Demonstrated test cases</h4>
+<table class="test-table">
+<thead><tr>
+<th>Operation</th>
+<th>Observed output</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>5 − 6</td>
+<td>−1</td>
+</tr>
+<tr>
+<td>−1 − 5</td>
+<td>−6</td>
+</tr>
+<tr>
+<td>−6 + 9999</td>
+<td>9993</td>
+</tr>
+<tr>
+<td>9993 + 47</td>
+<td>10040 · Err asserted</td>
+</tr>
+</tbody>
+</table>
+<p class="figure-caption">Chained test cases, as reported by the project team.</p>
+</div>
+</div>
+<figure class="full-wave"><button class="image-button zoom" type="button" data-caption="ModelSim: simulated keypresses drive the calculator FSM and BCD output." aria-label="Enlarge ModelSim simulation waveform"><img src="../images/digital-04.png" alt="Actual ModelSim waveform showing keypad events and calculator signals"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">ModelSim verification waveform from the team report. Select the image to enlarge.</figcaption></figure><figure class="full-wave"><button class="image-button zoom" type="button" data-caption="SignalTap: internal FPGA signals while performing a chained calculation." aria-label="Enlarge SignalTap hardware verification waveform"><img src="../images/digital-05.png" alt="Actual SignalTap capture of the FPGA calculator operating on hardware"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">SignalTap on-hardware capture. Select the image to enlarge.</figcaption></figure><div class="technical-note">
+<strong>Project context:</strong> The design, implementation and verification were carried out collaboratively.</div>
+<p class="source">Source: Digital Electronics Design with VHDL (1FA362), calculator project report, December 2026.</p>
+</div></article>
+<a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt=""><p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>

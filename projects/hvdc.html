@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 3,000 MW bipolar transmission link between two 400 kV AC grids was modeled in Simulink. Each pole used two series-connected six-pulse thyristor bridges at each station. Transformer ratios and firing angles were adjusted to bring both pole voltages close to their targets.">
+<meta name="theme-color" content="#f6f7f5">
+<title>Bipolar LCC-HVDC transmission | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="hvdc"><div class="project-top">
+<div class="project-copy">
+<div class="project-label">Power systems · Academic team project · 2026</div>
+<h3>Bipolar LCC-HVDC transmission</h3>
+<p class="project-desc">A 3,000 MW bipolar transmission link between two 400 kV AC grids was modeled in Simulink. Each pole used two series-connected six-pulse thyristor bridges at each station. Transformer ratios and firing angles were adjusted to bring both pole voltages close to their targets.</p>
+<div class="tagrow">
+<span class="tag">MATLAB / Simulink</span><span class="tag">LCC-HVDC</span><span class="tag">PI control</span><span class="tag">Harmonic filtering</span>
+</div>
+</div>
+<div class="artbox"><figure><button class="image-button zoom detail-figure" type="button" aria-label="Enlarge Simulink model of the positive and negative poles between the rectifier and inverter stations." data-caption="Simulink model of the positive and negative poles between the rectifier and inverter stations."><img loading="lazy" src="../images/hvdc-09.png" alt="Simulink model of the positive and negative poles between the rectifier and inverter stations."><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Simulink model of the positive and negative poles between the rectifier and inverter stations.</figcaption></figure></div>
+</div>
+<div class="metrics">
+<div class="metric">
+<strong>±525 kV</strong><span>Nominal pole voltage</span>
+</div>
+<div class="metric">
+<strong>2,924 MW</strong><span>Simulated receiving-end AC power</span>
+</div>
+<div class="metric">
+<strong>96.57%</strong><span>Estimated steady-state efficiency</span>
+</div>
+</div>
+<div class="details">
+<div class="details-grid">
+<div>
+<h4>Controlling the converters</h4>
+<p>At the rectifier, a PI controller adjusted the thyristor firing angle to regulate DC current. A voltage-dependent current order limiter reduced the current reference during low-voltage conditions. A comparison of simulation runs led to a fixed inverter firing angle of 151°.</p>
+</div>
+<div>
+<h4>Supporting the AC grids</h4>
+<p>Shunt capacitors supplied reactive power. Double-tuned filters targeted the 11th, 13th, 23rd and 25th harmonics. Delaying part of the compensation helped limit voltage excursions during start-up.</p>
+</div>
+</div>
+<div class="robot-results">
+<h4>Rectifier current control in Simulink</h4>
+<figure><button class="image-button zoom detail-figure" type="button" aria-label="Enlarge Negative-pole control loop with current limiting, PI control and grid synchronization." data-caption="Negative-pole control loop with current limiting, PI control and grid synchronization."><img loading="lazy" src="../images/hvdc-25.png" alt="Negative-pole control loop with current limiting, PI control and grid synchronization."><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Negative-pole control loop with current limiting, PI control and grid synchronization.</figcaption></figure>
+</div>
+<div class="robot-results">
+<h4>From start-up to steady state</h4>
+<div class="details-grid">
+<figure><button class="image-button zoom detail-figure" type="button" aria-label="Enlarge DC voltage on both poles. Mean magnitudes reached 522.6 kV and 518.8 kV." data-caption="DC voltage on both poles. Mean magnitudes reached 522.6 kV and 518.8 kV."><img loading="lazy" src="../images/hvdc-26.png" alt="DC voltage on both poles. Mean magnitudes reached 522.6 kV and 518.8 kV."><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">DC voltage on both poles. Mean magnitudes reached 522.6 kV and 518.8 kV.</figcaption></figure><figure><button class="image-button zoom detail-figure" type="button" aria-label="Enlarge DC current on both poles. Each settled at a mean of 2,857 A." data-caption="DC current on both poles. Each settled at a mean of 2,857 A."><img loading="lazy" src="../images/hvdc-27.png" alt="DC current on both poles. Each settled at a mean of 2,857 A."><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">DC current on both poles. Each settled at a mean of 2,857 A.</figcaption></figure>
+</div>
+</div>
+<div class="technical-note">
+<strong>Where the model fell short.</strong> Of the 3,028 MW entering the link, 2,924 MW reached the receiving grid. Estimated losses totaled 104 MW across the stations and line. Rectifier and inverter losses were 0.90% and 1.17% of rated power, respectively, both above the assumed 0.7% target per station. The positive pole also showed greater voltage ripple, making transformer winding configuration and harmonic cancellation priorities for further work.</div>
+<p class="source">Team project · Conceptual Design of a Bipolar LCC-HVDC System, Design Project 6. Figures 2, 3, 5 and 6 and Tables 2 and 3 from the draft report.</p>
+</div></article><a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt=""><p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>

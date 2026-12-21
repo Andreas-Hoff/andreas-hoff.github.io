@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A low-power MOSFET H-bridge inverter was assembled and tested on a breadboard. Two IR2183 half-bridge drivers with bootstrap supplies drove four MOSFETs. Oscilloscope measurements were compared with design calculations to assess switching behavior.">
+<meta name="theme-color" content="#f6f7f5">
+<title>Single-phase full-bridge inverter | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="inverter">
+<div class="project-top">
+<div class="project-copy">
+<div class="project-label">Power electronics · Academic team project · 2026</div>
+<h3>Single-phase full-bridge inverter</h3>
+<p class="project-desc">A low-power MOSFET H-bridge inverter was assembled and tested on a breadboard. Two IR2183 half-bridge drivers with bootstrap supplies drove four MOSFETs. Oscilloscope measurements were compared with design calculations to assess switching behavior.</p>
+<div class="tagrow">
+<span class="tag">MOSFETs</span><span class="tag">Gate drivers</span><span class="tag">Bootstrap design</span><span class="tag">Oscilloscope</span><span class="tag">MATLAB</span>
+</div>
+</div>
+<figure class="artbox"><button type="button" class="image-button zoom main-project-image " data-caption="Complete inverter schematic from the Power Electronics II report, Figure 1." aria-label="Enlarge H-bridge circuit schematic"><img src="../images/inverter-06.png" alt="H-bridge circuit schematic"><span class="view-hint">Enlarge ↗</span></button><figcaption class="art-caption">Complete inverter schematic from the Power Electronics II report, Figure 1.</figcaption></figure>
+</div>
+<div class="metrics">
+<div class="metric">
+<strong>±15 V</strong><span>Nominal bipolar load voltage</span>
+</div>
+<div class="metric">
+<strong>≈400 ns</strong><span>Measured driver dead time</span>
+</div>
+<div class="metric">
+<strong>100 nF</strong><span>Selected bootstrap capacitance</span>
+</div>
+</div>
+<div class="details">
+<div class="details-grid">
+<div>
+<h4>Design and laboratory testing</h4>
+<ul>
+<li>Dimensioned the bootstrap capacitor from gate charge, driver current, switching frequency and undervoltage constraints.</li>
+<li>Selected gate resistors using driver source/sink current and MOSFET switching characteristics.</li>
+<li>Built and tested the H-bridge with complementary logical inputs, 15 V supply and a 1 kΩ resistive load.</li>
+<li>Measured dead time, rise/fall times, gate-source voltage, gate current, bootstrap voltage and output voltage.</li>
+</ul>
+</div>
+<div>
+<h4>Individual contribution</h4><p>Andreas Hoff contributed to the inverter design and test plan, and analyzed gate-driver behavior, bootstrap capacitance, gate resistance and undervoltage lockout.</p>
+<h4 style="margin-top:16px">Selected results</h4>
+<table class="test-table">
+<thead><tr>
+<th>Quantity</th>
+<th>Result</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Calculated minimum Cbs</td>
+<td>98.8 nF</td>
+</tr>
+<tr>
+<td>Nominal test frequency</td>
+<td>1 kHz</td>
+</tr>
+<tr>
+<td>Gate resistors tested</td>
+<td>10 Ω / 22 Ω</td>
+</tr>
+<tr>
+<td>Observed UVLO</td>
+<td>≈8.3 V</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="robot-results">
+<h4>Measured output waveforms</h4>
+<div class="details-grid">
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 8(c): nominal 1 kHz bipolar square-wave output." aria-label="Enlarge 1 kHz output-voltage plot"><img src="../images/inverter-15.png" alt="1 kHz output-voltage plot"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Figure 8(c): nominal 1 kHz bipolar square-wave output.</figcaption></figure>
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 8(e): increased ringing and switching spikes at 100 kHz." aria-label="Enlarge 100 kHz output-voltage plot"><img src="../images/inverter-16.png" alt="100 kHz output-voltage plot"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Figure 8(e): increased ringing and switching spikes at 100 kHz.</figcaption></figure>
+</div>
+</div>
+<div class="robot-results">
+<h4>Gate driver behavior</h4>
+<div class="details-grid">
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 2: measured switching transitions with a 10 Ω gate resistor." aria-label="Enlarge Gate driver switching transitions"><img src="../images/inverter-17.png" alt="Gate driver switching transitions"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Figure 2: measured switching transitions with a 10 Ω gate resistor.</figcaption></figure>
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 9: high-side gate drive disabled when bootstrap voltage dropped below the UVLO threshold." aria-label="Enlarge Bootstrap voltage and high-side gate drive"><img src="../images/inverter-18.png" alt="Bootstrap voltage and high-side gate drive"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Figure 9: high-side gate drive disabled when bootstrap voltage dropped below the UVLO threshold.</figcaption></figure>
+</div>
+</div>
+<div class="technical-note">
+<strong>Design trade-offs:</strong> At low frequencies the bootstrap supply can discharge below the UVLO threshold; at high frequencies, parasitic inductance and switching transients degrade the output. A 75 Hz output trace was recorded, but a separate 98 Hz test reached UVLO, so the exact lower reliable operating limit was not established. A soldered PCB and improved layout could reduce parasitic effects.</div>
+<p class="source">Source: Practical Lab Report, Power Electronics II (1TE766), Uppsala University, December 2026. Figures 1, 2, 8 and 9.</p>
+</div></article><a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt=""><p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>

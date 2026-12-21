@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A two-transistor CMOS voltage divider was designed and verified in the SKY130 process. Circuit simulations before and after layout extraction were compared to quantify the effect of parasitic resistance and capacitance on bandwidth.">
+<meta name="theme-color" content="#f6f7f5">
+<title>NMOS voltage divider | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="analog"><div class="project-top">
+<div class="project-copy">
+<div class="project-label">Analog IC design <span>·</span> Individual academic project <span>·</span> 2026</div>
+<h3>NMOS voltage divider</h3>
+<p class="project-desc">A two-transistor CMOS voltage divider was designed and verified in the SKY130 process. Circuit simulations before and after layout extraction were compared to quantify the effect of parasitic resistance and capacitance on bandwidth.</p>
+<div class="tagrow">
+<span class="tag">Xschem</span><span class="tag">ngspice</span><span class="tag">Magic</span><span class="tag">Netgen</span><span class="tag">KLayout</span><span class="tag">SKY130</span>
+</div>
+</div>
+<figure class="artbox"><div class="analog-fig">
+<button type="button" class="zoom" data-caption="Magic: transistor regions and local metal routing." aria-label="Enlarge local CMOS layout"><img src="../images/analog-02.png" alt="Magic layout of the two NMOS devices and routing"><span class="view-hint">Enlarge ↗</span></button><button type="button" class="pads zoom" data-caption="KLayout: complete GDS layout with three bond pads." aria-label="Enlarge GDS layout with bond pads"><img src="../images/analog-10.png" alt="Complete GDS layout with three bond pads for IN, OUT and GND"><span class="view-hint">Enlarge ↗</span></button>
+</div>
+<figcaption class="art-caption">Local transistor layout and complete GDS with bond pads.</figcaption></figure>
+</div>
+<div class="metrics" aria-label="Nominal post-layout results and checks">
+<div class="metric">
+<strong>0</strong><span>DRC violations</span>
+</div>
+<div class="metric">
+<strong>68.86 MHz</strong><span>Post-layout bandwidth · 1 pF</span>
+</div>
+<div class="metric">
+<strong>42.59 µW</strong><span>Post-layout nominal power</span>
+</div>
+</div>
+<div class="details">
+<div class="details-grid">
+<div>
+<h4>Design and implementation</h4>
+<ul>
+<li>Adjusted transistor widths to compensate for body effect and achieve an approximately 1:2 voltage ratio.</li>
+<li>Performed operating-point, DC sweep, AC and PVT analyses.</li>
+<li>Implemented full-custom Metal1/Metal2 routing, via stacks and bond pads; verified DRC and LVS.</li>
+</ul>
+</div>
+<div>
+<h4>Nominal pre-layout results</h4>
+<table class="test-table">
+<thead><tr>
+<th>Metric</th>
+<th>Target</th>
+<th>Result</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Output error</td>
+<td>±1%</td>
+<td>−0.126%</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>≤50 µW</td>
+<td>42.62 µW</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>≥50 MHz</td>
+<td>73.43 MHz</td>
+</tr>
+</tbody>
+</table>
+<p class="figure-caption">Typical corner, 1.8 V, 27 °C; bandwidth with a 1 pF load.</p>
+</div>
+</div>
+<div class="waveform">
+<figure><button class="image-button zoom" type="button" data-caption="Frequency response: pre-layout (red) and post-layout (blue)." aria-label="Enlarge AC response plot"><img src="../images/analog-11.png" alt="AC plot comparing simulated pre-layout and post-layout frequency response"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Frequency response — pre-layout (red), post-layout (blue).</figcaption></figure><div class="wave-copy">
+<h4>Understanding layout parasitics</h4>
+<p>After RC extraction and back-annotation, bandwidth decreased from 73.43 to 68.86 MHz (about 6.2%). The design retained all nominal targets.</p>
+</div>
+</div>
+<div class="technical-note">
+<strong>Design trade-offs:</strong> The divider met the nominal specifications, but not every target across the investigated PVT conditions. Supply and temperature variations affected its performance.</div>
+<p class="source">Source: Analog CMOS IC Design project report (Uppsala University, December 2026). Figures and results from the report.</p>
+</div></article>
+<a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt=""><p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>

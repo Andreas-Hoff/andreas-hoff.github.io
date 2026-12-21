@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="This 15 ECTS bachelor’s thesis investigated mobile robot control on a ROSbot XL equipped with mecanum wheels and 2D LiDAR. Wireless manual control, closed-loop velocity control and reactive obstacle avoidance were implemented and tested on the robot.">
+<meta name="theme-color" content="#f6f7f5">
+<title>Mobile robot control and autonomous navigation | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="robotics">
+<div class="project-top">
+  <div class="project-copy">
+    <div class="project-label">Control &amp; robotics <span>·</span> Bachelor’s thesis <span>·</span> Team project <span>·</span> 2025</div>
+    <h3>Mobile robot control and autonomous navigation</h3>
+    <p class="project-desc">This 15 ECTS bachelor’s thesis investigated mobile robot control on a ROSbot XL equipped with mecanum wheels and 2D LiDAR. Wireless manual control, closed-loop velocity control and reactive obstacle avoidance were implemented and tested on the robot.</p>
+    <div class="tagrow">
+<span class="tag">ROS 2 Humble</span><span class="tag">Python</span><span class="tag">Linux</span><span class="tag">PID</span><span class="tag">LiDAR</span><span class="tag">Odometry</span>
+</div>
+  </div>
+  <figure class="artbox"><button class="image-button zoom robot-photo" type="button" aria-label="Enlarge assembled ROSbot XL robot photo" data-caption="The assembled ROSbot XL with mecanum wheels, LiDAR and mounted robotic arm, from the thesis cover."><img src="../images/robotics-01.jpg" alt="Assembled ROSbot XL with LiDAR and mounted robotic arm"><span class="view-hint">Enlarge ↗</span></button><figcaption class="art-caption">The assembled ROSbot XL with LiDAR and mounted robotic arm, from the thesis cover.</figcaption></figure>
+</div>
+<div class="metrics" aria-label="Control experiments and navigation implementation">
+  <div class="metric">
+<strong>0.6 m/s</strong><span>Linear velocity test reference</span>
+</div>
+  <div class="metric">
+<strong>2</strong><span>Independent PID loops for linear and angular velocity</span>
+</div>
+  <div class="metric">
+<strong>180°</strong><span>Front LiDAR sector used for obstacle avoidance</span>
+</div>
+</div>
+<div class="details">
+  <div class="details-grid">
+    <div>
+<h4>Implementation</h4>
+<ul>
+      <li>Established wireless keyboard and gamepad control through ROS 2; configured Linux and SSH access.</li>
+      <li>Implemented a Python ROS 2 node for numerical PID control using measured odometry as feedback, with separate loops for linear and angular velocity.</li>
+      <li>Developed LiDAR-based reactive obstacle avoidance with steering, speed reduction and repositioning.</li>
+      <li>Recorded step responses using ROS 2 bag data and compared controller gains.</li>
+    </ul>
+</div>
+    <div>
+<h4>Closed-loop velocity control</h4>
+<p>Velocity commands were routed through a custom PID node, which compared the target velocity with odometry measurements and published corrected velocity commands to the robot’s base controller.</p>
+      <div class="pid-flow" aria-label="Target velocity and odometry feedback feed the PID controller, whose output is sent to the mobile platform">
+        <div class="block">Velocity reference<small>/cmd_vel_raw</small>
+</div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="block pid-core">PID controller<small>Linear &amp; angular velocity</small>
+</div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="block">ROSbot XL base controller<small>/cmd_vel</small>
+</div>
+        <div class="pid-feedback">↳ Odometry feedback to PID controller</div>
+      </div>
+    </div>
+  </div>
+  <div class="robot-results">
+    <h4>Measured velocity step responses</h4>
+    <div class="details-grid">
+      <figure><button class="image-button zoom pid-plot" type="button" aria-label="Enlarge measured proportional-only step response" data-caption="Figure 7: proportional control, Kp = 1, Ki = 0, Kd = 0; target velocity 0.6 m/s."><img src="../images/robotics-12.png" alt="Measured proportional-only step response at 0.6 metres per second, with persistent oscillations"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">P-only control: Kp = 1, Ki = 0, Kd = 0.</figcaption></figure>
+      <figure><button class="image-button zoom pid-plot" type="button" aria-label="Enlarge measured PID step response" data-caption="Figure 8: PID control, Kp = 1.8, Ki = 0.9, Kd = 0.9; target velocity 0.6 m/s."><img src="../images/robotics-13.png" alt="Measured PID step response at 0.6 metres per second, with reduced steady-state oscillations"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">PID control: Kp = 1.8, Ki = 0.9, Kd = 0.9.</figcaption></figure>
+    </div>
+    <p class="result-summary">The tuned PID controller reduced steady-state oscillations compared with proportional-only control. The trade-off was a slower rise and a small transient when the reference returned to zero.</p>
+  </div>
+  <div class="robot-results video-demo">
+<h4>Autonomous obstacle avoidance demonstration</h4>
+<video class="robot-video" controls playsinline preload="none" poster="../images/robotics-14.jpg" aria-label="Mobile robot autonomous driving demonstration"><source src="../videos/robot-obstacle-avoidance.mp4" type="video/mp4">Your browser does not support video playback. <a href="../videos/robot-obstacle-avoidance.mp4">View video</a>.</source></video><p class="figure-caption">Recorded hardware demonstration of the ROSbot XL driving autonomously in an indoor environment and reacting to nearby obstacles.</p>
+</div>
+<div class="technical-note">
+<strong>Results and limitations:</strong> Wireless manual control, velocity feedback and basic obstacle avoidance were demonstrated on hardware. Rear LiDAR blind spots still allowed occasional collisions when reversing. Mapping and goal-position navigation were not achieved, and the mounted robotic arm could not be brought into operation because of software compatibility issues.</div>
+  <p class="source">Source: <i>Establishment of manual and autonomous control of a mobile robot and a robotic arm by implementation of control algorithms</i>, Bachelor’s thesis, Uppsala University (1TE708), June 2025. Cover photograph and Figures 7–8. Joint project.</p>
+</div></article>
+<a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt=""><p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>

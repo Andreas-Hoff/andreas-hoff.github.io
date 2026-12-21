@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A digital baseband link was simulated in MATLAB using a train recording. The signal was quantized to four bits, Gray-coded and transmitted using 4-PAM. Separate tests compared receiver performance with and without a matched filter in additive white Gaussian noise.">
+<meta name="theme-color" content="#f6f7f5">
+<title>Digital baseband communication system | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="communications">
+<div class="project-top">
+<div class="project-copy">
+<div class="project-label">Digital communications · Academic team project · 2026</div>
+<h3>Digital baseband communication system</h3>
+<p class="project-desc">A digital baseband link was simulated in MATLAB using a train recording. The signal was quantized to four bits, Gray-coded and transmitted using 4-PAM. Separate tests compared receiver performance with and without a matched filter in additive white Gaussian noise.</p>
+<div class="tagrow">
+<span class="tag">MATLAB</span><span class="tag">Signal processing</span><span class="tag">Gray coding</span><span class="tag">M-PAM</span><span class="tag">AWGN</span><span class="tag">Matched filter</span><span class="tag">BER</span>
+</div>
+</div>
+<figure class="artbox"><button class="image-button zoom main-project-image communication-image" type="button" data-caption="First 20 ms of the supplied original and reconstructed WAV recordings, and their sample-by-sample difference." aria-label="Enlarge comparison of original and reconstructed audio"><img src="../images/communications-08.png" alt="Original and reconstructed audio traces with a difference plot showing the residual quantization error"><span class="view-hint">Enlarge ↗</span></button><figcaption class="art-caption">Actual WAV sample comparison. The staircase arises from 4-bit quantization.</figcaption></figure>
+</div>
+<div class="metrics">
+<div class="metric">
+<strong>4-bit</strong><span>16 uniform quantization levels</span>
+</div>
+<div class="metric">
+<strong>19.34 dB</strong><span>Signal-to-quantization-noise ratio</span>
+</div>
+<div class="metric">
+<strong>BER = 0</strong><span>Noiseless 4-PAM end-to-end test</span>
+</div>
+</div>
+<div class="details">
+<div class="audio-demo">
+<h4>Listen to the result</h4>
+<p>Both recordings are 1.57 seconds long. The reconstructed signal retains the audible characteristics of the original, even though its sample values have been quantized to 16 distinct amplitude levels.</p>
+<div class="audio-grid">
+<div class="audio-panel">
+<h4>Original train audio</h4>
+<p>12,880 samples · 8,192 Hz</p>
+<audio controls preload="metadata" aria-label="Listen to the original train audio" src="../audio/train-original.wav">Your browser does not support audio playback.</audio>
+</div>
+<div class="audio-panel">
+<h4>Reconstructed audio</h4>
+<p>4-bit quantization · noiseless 4-PAM link</p>
+<audio controls preload="metadata" aria-label="Listen to the reconstructed train audio" src="../audio/train-reconstructed.wav">Your browser does not support audio playback.</audio>
+</div>
+</div>
+<p class="figure-caption">Quantization was performed in the MATLAB simulation; both recordings use standard WAV export.</p>
+</div>
+<div class="details-grid comm-implementation">
+<div>
+<h4>Implementation</h4>
+<ul>
+<li>Implemented custom uniform quantization, Gray encoding and decoding, including saturation and granular quantization error calculations.</li>
+<li>Implemented energy-normalized M-PAM symbol mapping, Gray labeling, rectangular pulse shaping and nearest-amplitude decisions.</li>
+<li>Added a configurable AWGN channel and optional rectangular matched filter, averaging 100 samples per symbol.</li>
+<li>Compared simulated bit error rates for 2-PAM and 8-PAM across noise variances and verified the complete 4-PAM link using the train audio.</li>
+</ul>
+</div>
+<div>
+<h4>End-to-end system</h4>
+<div class="comm-flow" aria-label="Audio source, quantizer and Gray encoder, PAM modulator, noisy channel, receiver and reconstruction">
+<div class="block">Train audio<small>8,192 Hz sampled input</small>
+</div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="block">Quantizer and Gray encoder<small>4 bits · 16 levels</small>
+</div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="block">4-PAM transmitter<small>Rectangular pulse shaping</small>
+</div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="block comm-core">AWGN channel and receiver<small>Optional matched filter · symbol decisions</small>
+</div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="block">Gray decoding and reconstruction<small>Recovered audio samples</small>
+</div>
+</div>
+</div>
+</div>
+<div class="robot-results">
+<h4>Verification of the complete system</h4>
+<div class="details-grid">
+<div>
+<table class="test-table">
+<thead><tr>
+<th>Quantity</th>
+<th>Result</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Audio samples</td>
+<td>12,880</td>
+</tr>
+<tr>
+<td>Quantizer range</td>
+<td>±1 (normalized input)</td>
+</tr>
+<tr>
+<td>Quantizer levels</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Modulation</td>
+<td>4-PAM</td>
+</tr>
+<tr>
+<td>Quantization SNqR</td>
+<td>19.34 dB</td>
+</tr>
+<tr>
+<td>Channel bit errors</td>
+<td>0 (noise variance = 0)</td>
+</tr>
+</tbody>
+</table>
+<p class="figure-caption">The noiseless test recovered the transmitted bitstream exactly. The reconstructed signal matches the quantized signal, not the unquantized original.</p>
+</div>
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Assignment 2, Figure 6: identical bitstreams, BER = 0 and matching signal lengths." aria-label="Enlarge MATLAB command-window output confirming data recovery"><img src="../images/communications-22.png" alt="MATLAB command-window output confirming data recovery"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Assignment 2, Figure 6: identical bitstreams, BER = 0 and matching signal lengths.</figcaption></figure>
+</div>
+</div>
+<div class="robot-results">
+<h4>Noise sensitivity and matched filtering</h4>
+<div class="details-grid">
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Assignment 2, Figure 4: increasing modulation order reduced noise tolerance at fixed average symbol energy." aria-label="Enlarge BER versus noise variance for 2-PAM and 8-PAM"><img src="../images/communications-23.png" alt="BER versus noise variance for 2-PAM and 8-PAM"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Assignment 2, Figure 4: increasing modulation order reduced noise tolerance at fixed average symbol energy.</figcaption></figure>
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Assignment 2, Figure 5(b): matched filtering improved simulated 8-PAM noise robustness." aria-label="Enlarge 8-PAM BER with and without matched filter"><img src="../images/communications-24.png" alt="8-PAM BER with and without matched filter"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Assignment 2, Figure 5(b): matched filtering improved simulated 8-PAM noise robustness.</figcaption></figure>
+</div>
+<p class="result-summary">The 8-PAM constellation has smaller decision margins than 2-PAM at fixed average symbol energy. Averaging over the rectangular symbol pulse reduces the effect of independent noise samples, improving BER relative to single-sample detection in the simulated channel.</p>
+</div>
+<div class="technical-note">
+<strong>Results and limitations:</strong> The noiseless test recovered the transmitted bitstream with zero errors. Separate trials evaluated performance under AWGN. Quantization error remains even without transmission errors. This was a software simulation of a communication link rather than a physical RF transmission experiment.</div>
+<p class="source">Sources: Digital Communications (1TE747), Assignments 1 and 2, February 2026, team reports and MATLAB implementations; original and reconstructed WAV exports supplied from the tested code. Audio comparison plotted from the supplied WAV samples.</p>
+</div></article><a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt=""><p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>
