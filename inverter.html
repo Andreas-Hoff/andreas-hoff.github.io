@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A breadboard inverter converted a 15 V DC supply into a square wave across a 1 kΩ load. The experiment explored what limits reliable switching at low and high frequencies. Four MOSFETs formed an H-bridge. Switching opposite pairs alternated the voltage across the load between approximately +15 V and −15 V.">
+<meta name="theme-color" content="#f6f7f5">
+<title>Single-phase full-bridge inverter | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+<link href="story.css" rel="stylesheet"></head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="inverter">
+<div class="project-top">
+<div class="project-copy">
+<div class="project-label">Power electronics · Group project · 2026</div>
+
+<h1>Single-phase full-bridge inverter</h1>
+
+<p class="project-desc">A breadboard inverter converted a 15 V DC supply into a square wave across a 1 kΩ load. The experiment explored what limits reliable switching at low and high frequencies.</p>
+
+<p class="approach">Four MOSFETs formed an H-bridge. Switching opposite pairs alternated the voltage across the load between approximately +15 V and −15 V.</p>
+<a class="action" href="#step-2">Compare output waveforms ↓</a></div>
+
+<figure class="artbox"><button type="button" class="image-button zoom main-project-image " data-caption="Complete inverter schematic from the Power Electronics II report, Figure 1." aria-label="Enlarge H-bridge circuit schematic"><img src="../images/inverter-06.png" alt="H-bridge circuit schematic"><span class="view-hint">Enlarge ↗</span></button><figcaption class="art-caption">Complete inverter schematic from the Power Electronics II report, Figure 1.</figcaption></figure>
+</div>
+
+
+<div class="story">
+<nav class="route" aria-label="Project sections"><a href="#step-1"><b>01</b> Driving the switches</a><a href="#step-2"><b>02</b> Testing the frequency range</a><a href="#step-3"><b>03</b> Finding the low-frequency limit</a></nav>
+<section class="step" id="step-1">
+<h2><span>01</span>Driving the switches</h2><div class="split">
+<div class="explain">
+<p>Each IR2183 driver controlled one side of the bridge. A short delay between turning one transistor off and the other on prevented both from conducting at once. The measured delay was about 400 ns.</p>
+<p>A bootstrap capacitor supplied the high-side driver. The calculated minimum was 98.8 nF, so the circuit used 100 nF. Tests with two gate resistors explored how resistance affected switching.</p></div>
+<div class="evidence"><table class="test-table">
+<thead><tr>
+<th>Quantity</th>
+<th>Result</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Calculated minimum Cbs</td>
+<td>98.8 nF</td>
+</tr>
+<tr>
+<td>Nominal test frequency</td>
+<td>1 kHz</td>
+</tr>
+<tr>
+<td>Gate resistors tested</td>
+<td>10 Ω / 22 Ω</td>
+</tr>
+<tr>
+<td>Observed UVLO</td>
+<td>≈8.3 V</td>
+</tr>
+</tbody>
+</table>
+<p class="reading">UVLO is the voltage at which the driver shuts down to protect the switch.</p></div></div></section>
+<section class="step" id="step-2">
+<h2><span>02</span>Testing the frequency range</h2><div class="stack">
+<div class="explain">
+<p>At 1 kHz the output closely followed the intended square wave. Repeating the measurement at 100 kHz exposed voltage spikes and ringing around each transition.</p></div>
+<div class="evidence">
+<div class="pair">
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 8(c): nominal 1 kHz bipolar square-wave output." aria-label="Enlarge 1 kHz output-voltage plot"><img src="../images/inverter-15.png" alt="1 kHz output-voltage plot"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Nominal 1 kHz bipolar square-wave output.</figcaption></figure>
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 8(e): increased ringing and switching spikes at 100 kHz." aria-label="Enlarge 100 kHz output-voltage plot"><img src="../images/inverter-16.png" alt="100 kHz output-voltage plot"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Increased ringing and switching spikes at 100 kHz.</figcaption></figure></div>
+<p class="reading">At higher frequencies, the breadboard wiring and its parasitic inductance became increasingly important.</p></div></div></section>
+<section class="step" id="step-3">
+<h2><span>03</span>Finding the low-frequency limit</h2><div class="stack">
+<div class="explain">
+<p>At low frequencies the high-side transistor stays on for longer. Its bootstrap capacitor can discharge before the next recharge cycle. Once the voltage fell to about 8.3 V, undervoltage lockout disabled the gate drive.</p></div>
+<div class="evidence">
+<div class="pair">
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 2: measured switching transitions with a 10 Ω gate resistor." aria-label="Enlarge Gate driver switching transitions"><img src="../images/inverter-17.png" alt="Gate driver switching transitions"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Measured switching transitions with a 10 Ω gate resistor.</figcaption></figure>
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 9: high-side gate drive disabled when bootstrap voltage dropped below the UVLO threshold." aria-label="Enlarge Bootstrap voltage and high-side gate drive"><img src="../images/inverter-18.png" alt="Bootstrap voltage and high-side gate drive"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">High-side gate drive disabled when bootstrap voltage dropped below the UVLO threshold.</figcaption></figure></div>
+<p class="reading">The switching traces show the delay between the two gate signals. The capacitor trace shows why the high-side switch eventually turns off.</p></div></div></section>
+<aside class="closing">
+<h2>Outcome</h2>
+<p>The bridge produced the intended bipolar output at 1 kHz. A separate 98 Hz test triggered lockout, even though a 75 Hz output trace was also recorded. These measurements do not establish a single reliable lower frequency limit.</p></aside>
+<div class="references">
+<p><b>Tools &amp; methods</b> MOSFETs · Gate drivers · Bootstrap design · Oscilloscope · MATLAB</p>
+<p class="source">Practical Lab Report, Power Electronics II (1TE766), Uppsala University, December 2026. Figures 1, 2, 8 and 9.</p></div></div></article><a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt="">
+<p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When a quadcopter tilts, its motors need to respond in different directions to bring it back towards level. This project tested whether a microcontroller could sense that tilt and adjust four motor commands accordingly. The prototype combined an AVR32DA28 microcontroller, an inertial sensor, four brushless motors and a Bluetooth connection for commands and telemetry.">
+<meta name="theme-color" content="#f6f7f5">
+<title>Quadcopter flight controller | Andreas Hoff</title>
+<link href="../style.css" rel="stylesheet">
+<link href="story.css" rel="stylesheet"></head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a></nav>
+</div></header>
+<main id="main" class="shell">
+
+<section id="projects" class="section"><div class="project-details">
+<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="quadcopter">
+<div class="project-top">
+<div class="project-copy">
+<div class="project-label">Embedded systems · Group project · 2026</div>
+
+<h1>Quadcopter flight controller</h1>
+
+<p class="project-desc">When a quadcopter tilts, its motors need to respond in different directions to bring it back towards level. This project tested whether a microcontroller could sense that tilt and adjust four motor commands accordingly.</p>
+
+<p class="approach">The prototype combined an AVR32DA28 microcontroller, an inertial sensor, four brushless motors and a Bluetooth connection for commands and telemetry.</p>
+<a class="action" href="#step-2">See the tilt tests ↓</a></div>
+
+<figure class="artbox"><button type="button" class="image-button zoom main-project-image photo" data-caption="Quadcopter, pictured in the Microcontroller Programming report." aria-label="Enlarge Built quadcopter from the project report"><img src="../images/quadcopter-07.jpg" alt="Built quadcopter from the project report"><span class="view-hint">Enlarge ↗</span></button><figcaption class="art-caption">Quadcopter with 3D-printed structural components (shown in white and pink), pictured in the Microcontroller Programming report.</figcaption></figure>
+</div>
+
+
+<div class="story">
+<nav class="route" aria-label="Project sections"><a href="#step-1"><b>01</b> From tilt to motor commands</a><a href="#step-2"><b>02</b> Testing the response by hand</a><a href="#step-3"><b>03</b> Checking wireless control</a></nav>
+<section class="step" id="step-1">
+<h2><span>01</span>From tilt to motor commands</h2><div class="split">
+<div class="explain">
+<p>The microcontroller read an MPU6050 sensor over I²C. Embedded C firmware used pitch, roll and yaw errors to calculate corrections with PID feedback.</p>
+<p>The controller combined those corrections with the throttle command. Four pulse-width modulated signals sent the resulting commands to the electronic speed controllers at 50 Hz. A separate UART connection carried Bluetooth data.</p></div>
+<div class="evidence">
+<figure class=""><button type="button" class="image-button zoom detail-figure" data-caption="Figure 1: MCU, four-channel ESC, IMU, Bluetooth module and power architecture." aria-label="Enlarge Quadcopter system interconnection diagram"><img src="../images/quadcopter-19.png" alt="Quadcopter system interconnection diagram"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">MCU, four-channel ESC, IMU, Bluetooth module and power architecture.</figcaption></figure></div></div></section>
+<section class="step" id="step-2">
+<h2><span>02</span>Testing the response by hand</h2><div class="split">
+<div class="explain">
+<p>The baseline test used a level frame and a base pulse width of 1,070 µs. Tilting the frame by hand isolated the response to each axis without requiring a flight test.</p>
+<p>At 15° of pitch, the first two motor commands increased by 9 µs while the other two decreased by 9 µs. Rolling the frame changed which pair received the increase.</p></div>
+<div class="evidence"><table class="test-table drone-table">
+<thead><tr>
+<th>Manual orientation</th>
+<th>M1 (µs)</th>
+<th>M2 (µs)</th>
+<th>M3 (µs)</th>
+<th>M4 (µs)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Level</td>
+<td>1070</td>
+<td>1070</td>
+<td>1070</td>
+<td>1070</td>
+</tr>
+<tr>
+<td>Pitch +15°</td>
+<td>1079</td>
+<td>1079</td>
+<td>1061</td>
+<td>1061</td>
+</tr>
+<tr>
+<td>Roll +15°</td>
+<td>1079</td>
+<td>1061</td>
+<td>1079</td>
+<td>1061</td>
+</tr>
+</tbody>
+</table>
+<p class="reading">Pulse widths commanded during static tests. These values describe motor commands, not measured thrust.</p></div></div></section>
+<section class="step" id="step-3">
+<h2><span>03</span>Checking wireless control</h2><div class="stack">
+<div class="explain">
+<p>The Bluetooth link carried orientation and throttle commands to the controller and returned telemetry. Static tests also confirmed that yaw input changed the motor commands in the expected direction.</p></div>
+<div class="evidence"></div></div></section>
+<aside class="closing">
+<h2>Outcome</h2>
+<p>The controller responded correctly to manual tilts and wireless commands on the bench. Stable free flight was not achieved. Further testing would need to address vibration, controller tuning and integral windup.</p></aside>
+<div class="references">
+<p><b>Tools &amp; methods</b> AVR32DA28 · Embedded C · I²C · UART · PWM · PID</p>
+<p class="source">Drone, Microcontroller Programming (1TE663), Uppsala University, March 2026. Report cover photograph, Figure 1 and Table 2.</p></div></div></article><a href="../index.html#projects" class="back-projects bottom-back">← All projects</a>
+</div></section>
+<footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
+
+<p id="figure-title">Project figure</p>
+<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+</div>
+<img class="dialog-image" id="large-image" alt="">
+<p class="dialog-caption" id="dialog-caption"></p></dialog>
+<script src="../script.js"></script>
+</body>
+</html>
