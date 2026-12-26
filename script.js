@@ -12,20 +12,20 @@ window.addEventListener('hashchange',followOldLink);
 if(document.getElementById('featured-link')){
 (()=>{
  const link=document.getElementById('featured-link'),media=document.getElementById('featured-media'),title=document.getElementById('featured-title'),toggle=document.getElementById('rotation');
- const slides=['robotics','analog','quadcopter','digital','inverter','communications','hvdc','power-flow'].map(id=>document.querySelector('.project-card[data-project="'+id+'"]'));
+ const slides=Array.from(document.querySelectorAll('.project-card'));
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let i=0,playing=!motion.matches,timer;
+ let i=slides.findIndex(card=>card.href===link.href),playing=!motion.matches,timer;
  function update(){
    clearInterval(timer);
    const label=playing?'Pause slideshow':'Play slideshow';
    toggle.title=label;toggle.setAttribute('aria-label',label);toggle.textContent=playing?'Ⅱ':'▶';
    if(playing&&!document.hidden)timer=setInterval(()=>{
-     if(!link.getClientRects().length||document.activeElement===link)return;
+     if(!link.getClientRects().length||document.activeElement===link||link.matches(":hover"))return;
      i=(i+1)%slides.length;
      const card=slides[i],picture=card.querySelector('.card-media').cloneNode(true);
      picture.querySelectorAll('img').forEach(im=>im.loading='eager');
      picture.classList.add('fade-photo');media.replaceChildren(picture);
-     title.textContent=card.querySelector('h3').textContent;link.href=card.getAttribute('href');
+     title.textContent=card.querySelector('h4').textContent;link.href=card.getAttribute('href');
    },5000);
  }
  toggle.hidden=false;toggle.onclick=()=>{playing=!playing;update()};

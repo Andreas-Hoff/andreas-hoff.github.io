@@ -11,7 +11,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="shell header-inner">
-<a href="#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#skills">Skills</a></nav>
+<a href="#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a><nav class="nav" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main id="main" class="shell">
 <section id="home" class="hero"><div>
@@ -23,7 +23,7 @@
 <div class="status">
 <span>MSc programme · 300 ECTS</span><span>Expected graduation · 2027</span>
 </div>
-<a class="action" href="#projects">Explore my projects <span class="arrow" aria-hidden="true">↓</span></a>
+<a class="action" href="#projects">Explore 8 projects <span class="arrow" aria-hidden="true">↓</span></a>
 </div>
 <div class="showcase" aria-label="Featured projects" role="region">
 <a id="featured-link" href="projects/robotics.html"><div id="featured-media"><div class="card-media photo-card robot-cover"><img src="images/robotics-01.jpg" alt="ROSbot XL mobile robot"></div></div>
@@ -32,129 +32,117 @@
 </div></section>
 <section id="projects" class="section"><div class="project-overview">
 <div class="section-title"><h2>Selected projects</h2></div>
+<section id="circuits" class="collection"><h3><span>01</span>Electronics &amp; digital hardware</h3>
 <div class="project-grid">
 <a class="project-card" href="projects/analog-ic.html" data-project="analog"><div class="card-media paired-cmos">
 <img src="images/analog-02.png" alt="Magic CMOS transistor layout" loading="lazy" decoding="async"><img src="images/analog-03.png" alt="Xschem circuit schematic" loading="lazy" decoding="async">
 </div>
 <div class="card-body">
-<div class="card-caption">Magic layout and Xschem schematic</div>
+
 <div class="project-label">Analog IC design · 2026</div>
-<h3>NMOS voltage divider</h3>
-<p>Transistor sizing, circuit simulation, full-custom CMOS layout and DRC/LVS verification.</p>
+<h4>NMOS voltage divider</h4>
+<p>A two-transistor CMOS divider was designed and laid out in SKY130. Post-layout simulations confirmed that it met all three targets at nominal conditions.</p>
 <div class="card-tags">
-<span class="tag">SKY130</span><span class="tag">Xschem</span><span class="tag">Magic</span>
+<span class="tag">Transistor sizing</span><span class="tag">Chip layout</span><span class="tag">Layout verification</span>
 </div>
 <span class="card-link">View project <span aria-hidden="true">→</span></span>
-</div></a><a class="project-card" href="projects/fpga.html" data-project="digital"><div class="card-media paired-wave">
+</div></a>
+<a class="project-card" href="projects/fpga.html" data-project="digital"><div class="card-media paired-wave">
 <img src="images/digital-04.png" alt="ModelSim simulation waveform" loading="lazy" decoding="async"><img src="images/digital-05.png" alt="SignalTap hardware capture" loading="lazy" decoding="async">
 </div>
 <div class="card-body">
-<div class="card-caption">ModelSim and SignalTap captures</div>
+
 <div class="project-label">Digital hardware · 2026</div>
-<h3>FPGA calculator in VHDL</h3>
-<p>Modular FPGA arithmetic, keypad input, display control and hardware verification.</p>
+<h4>FPGA calculator in VHDL</h4>
+<p>A calculator was built in VHDL and tested on an FPGA. Its control logic chained signed calculations and flagged results too large for the display.</p>
 <div class="card-tags">
-<span class="tag">VHDL</span><span class="tag">FPGA</span><span class="tag">Quartus</span>
+<span class="tag">VHDL programming</span><span class="tag">Digital logic design</span><span class="tag">Hardware debugging</span>
 </div>
 <span class="card-link">View project <span aria-hidden="true">→</span></span>
-</div></a><a class="project-card" href="projects/inverter.html" data-project="inverter"><div class="card-media schematic-card"><img src="images/inverter-06.png" alt="Actual H-bridge schematic" loading="lazy" decoding="async"></div>
+</div></a>
+<a class="project-card" href="projects/inverter.html" data-project="inverter"><div class="card-media schematic-card"><img src="images/inverter-06.png" alt="Actual H-bridge schematic" loading="lazy" decoding="async"></div>
 <div class="card-body">
-<div class="card-caption">Inverter schematic · report Figure 1</div>
+
 <div class="project-label">Power electronics · 2026</div>
-<h3>Single-phase full-bridge inverter</h3>
-<p>MOSFET gate-drive design, bootstrap sizing, laboratory switching measurements and analysis.</p>
+<h4>Single-phase full-bridge inverter</h4>
+<p>A full-bridge inverter was built on a breadboard. Oscilloscope measurements revealed how switching frequency affected the gate drivers and output waveform.</p>
 <div class="card-tags">
-<span class="tag">MOSFET</span><span class="tag">Gate drivers</span><span class="tag">MATLAB</span>
+<span class="tag">MOSFET switching</span><span class="tag">Gate driver design</span><span class="tag">Oscilloscope testing</span>
 </div>
 <span class="card-link">View project <span aria-hidden="true">→</span></span>
-</div></a><a class="project-card" href="projects/robotics.html" data-project="robotics"><div class="card-media photo-card robot-cover"><img src="images/robotics-01.jpg" alt="The assembled ROSbot XL mobile robot with LiDAR and mounted OpenManipulator-X robotic arm" loading="lazy" decoding="async"></div>
+</div></a>
+</div></section>
+<section id="control" class="collection"><h3><span>02</span>Embedded systems &amp; signal processing</h3>
+<div class="project-grid">
+<a class="project-card" href="projects/quadcopter.html" data-project="quadcopter"><div class="card-media photo-card"><img src="images/quadcopter-07.jpg" alt="Actual assembled quadcopter" loading="lazy" decoding="async"></div>
 <div class="card-body">
-<div class="card-caption">ROSbot XL and robotic arm · thesis cover photograph</div>
-<div class="project-label">Control &amp; robotics · Bachelor’s thesis · 2025</div>
-<h3>Mobile robot control</h3>
-<p>Closed-loop velocity regulation, ROS 2 integration and LiDAR-based reactive obstacle avoidance.</p>
-<div class="card-tags">
-<span class="tag">ROS 2</span><span class="tag">PID</span><span class="tag">LiDAR</span>
-</div>
-<span class="card-link">View project <span aria-hidden="true">→</span></span>
-</div></a><a class="project-card" href="projects/quadcopter.html" data-project="quadcopter"><div class="card-media photo-card"><img src="images/quadcopter-07.jpg" alt="Actual assembled quadcopter" loading="lazy" decoding="async"></div>
-<div class="card-body">
-<div class="card-caption">Built quadcopter · report photograph</div>
+
 <div class="project-label">Embedded systems · 2026</div>
-<h3>Microcontroller-based quadcopter</h3>
-<p>Embedded firmware, IMU interfacing, PWM motor control and wireless telemetry.</p>
+<h4>Quadcopter flight controller</h4>
+<p>Embedded C firmware was developed to turn sensor readings into four motor commands. Bench tests confirmed that the controller responded to tilt.</p>
 <div class="card-tags">
-<span class="tag">AVR</span><span class="tag">Embedded C</span><span class="tag">I²C / UART</span>
+<span class="tag">Embedded C</span><span class="tag">Sensor integration</span><span class="tag">Motor control</span>
 </div>
 <span class="card-link">View project <span aria-hidden="true">→</span></span>
-</div></a><a class="project-card" href="projects/communications.html" data-project="communications"><div class="card-media schematic-card communication-cover"><img src="images/communications-08.png" alt="Actual comparison of original train audio and reconstructed 4-bit audio" loading="lazy" decoding="async"></div>
+</div></a>
+<a class="project-card" href="projects/robotics.html" data-project="robotics"><div class="card-media photo-card robot-cover"><img src="images/robotics-01.jpg" alt="The assembled ROSbot XL mobile robot with LiDAR and mounted OpenManipulator-X robotic arm" loading="lazy" decoding="async"></div>
 <div class="card-body">
-<div class="card-caption">Original and reconstructed train audio</div>
-<div class="project-label">Digital communications · 2026</div>
-<h3>Digital baseband communication system</h3>
-<p>End-to-end simulation of audio transmission, Gray-coded PAM, noise analysis and matched filtering in MATLAB.</p>
+
+<div class="project-label">Bachelor’s thesis · 2025</div>
+<h4>Mobile robot control</h4>
+<p>Two algorithms were developed in Python and tested on a ROSbot XL. One regulated speed using PID control. The other used LiDAR to avoid obstacles.</p>
 <div class="card-tags">
-<span class="tag">MATLAB</span><span class="tag">DSP</span><span class="tag">PAM</span><span class="tag">BER</span>
+<span class="tag">ROS 2 control</span><span class="tag">LiDAR sensing</span><span class="tag">Autonomous obstacle avoidance</span>
 </div>
 <span class="card-link">View project <span aria-hidden="true">→</span></span>
-</div></a><a class="project-card" href="projects/hvdc.html" data-project="hvdc"><div class="card-media schematic-card"><img src="images/hvdc-09.png" loading="lazy" alt="Simulink diagram of the two HVDC poles and their thyristor bridges"></div>
+</div></a>
+<a class="project-card" href="projects/communications.html" data-project="communications"><div class="card-media schematic-card communication-cover"><img src="images/communications-08.png" alt="Actual comparison of original train audio and reconstructed 4-bit audio" loading="lazy" decoding="async"></div>
+<div class="card-body">
+
+<div class="project-label">Digital communications · 2026</div>
+<h4>Sending audio over a digital link</h4>
+<p>A digital audio link was implemented in MATLAB. Tests with a train recording and simulated noise separated audio quantization effects from transmission errors.</p>
+<div class="card-tags">
+<span class="tag">MATLAB</span><span class="tag">Audio encoding</span><span class="tag">Bit error analysis</span>
+</div>
+<span class="card-link">View project <span aria-hidden="true">→</span></span>
+</div></a>
+</div></section>
+<section id="power" class="collection"><h3><span>03</span>Power &amp; energy systems</h3>
+<div class="project-grid">
+<a class="project-card" href="projects/hvdc.html" data-project="hvdc"><div class="card-media schematic-card"><img src="images/hvdc-09.png" loading="lazy" alt="Simulink diagram of the two HVDC poles and their thyristor bridges"></div>
 <div class="card-body">
 <div class="project-label">Power systems · 2026</div>
-<h3>Bipolar LCC-HVDC transmission</h3>
-<p>Simulink analysis of current control, harmonic filtering and losses in a ±525 kV transmission link.</p>
+<h4>Bipolar LCC-HVDC transmission</h4>
+<p>A bipolar HVDC link was modelled in Simulink to transfer 3,000 MW. Simulations showed that 2,924 MW reached the receiving grid.</p>
 <div class="card-tags">
-<span class="tag">Simulink</span><span class="tag">HVDC</span><span class="tag">Power electronics</span>
+<span class="tag">Simulink</span><span class="tag">Current control</span><span class="tag">Harmonic filtering</span>
 </div>
 <span class="card-link">View project <span aria-hidden="true">→</span></span>
 </div></a>
 <a class="project-card" href="projects/power-flow.html" data-project="power-flow"><div class="card-media schematic-card"><img src="images/power-flow-5.png" loading="lazy" alt="PowerWorld network with compensation at bus 5"></div>
-<div class="card-body"><div class="project-label">Power systems · Academic lab project · 2026</div><h3>Five-bus power system analysis</h3><p>Laboratory measurements and PowerWorld simulations of power flow, bus voltages and reactive compensation.</p><div class="card-tags"><span class="tag">PowerWorld</span><span class="tag">MATLAB</span><span class="tag">LabVIEW</span></div><span class="card-link">View project <span aria-hidden="true">→</span></span></div></a></div>
-<div class="future">
-<div>
-<h3>DC/DC buck converter</h3>
-<p>Planned independent project to explore component dimensioning, simulation, PCB layout and hardware measurements.</p>
-</div>
-<span class="status-label">Planned project</span>
-</div>
+<div class="card-body"><div class="project-label">Power systems lab · 2026</div><h4>Five-bus power system analysis</h4>
+<p>A five-bus network was assembled and tested in the lab. Adding a capacitor improved the load power factor but increased grid current by 37%.</p><div class="card-tags">
+<span class="tag">PowerWorld</span><span class="tag">Hardware setup</span><span class="tag">Power flow analysis</span>
+</div><span class="card-link">View project <span aria-hidden="true">→</span></span></div></a>
+</div></section>
 </div></section>
 <section id="skills" class="section"><div class="section-title"><h2>Technical skills</h2></div>
 <div class="toolbox"><dl>
-<div>
-<dt>Programming &amp; Digital Design</dt>
-<dd>C, Python, MATLAB, LabVIEW, VHDL</dd>
+<div><dt>Programming</dt><dd>C, Python, MATLAB, VHDL</dd></div>
+<div><dt>IC design &amp; verification</dt><dd>Xschem, Magic, ngspice, Netgen, KLayout, DRC, LVS</dd></div>
+<div><dt>FPGA development</dt><dd>Intel Quartus, ModelSim, SignalTap</dd></div>
+<div><dt>Embedded systems &amp; control</dt><dd>AVR, ROS 2, PID, I²C, UART, PWM</dd></div>
+<div><dt>Simulation &amp; measurement</dt><dd>LTspice, Simulink, PowerWorld, LabVIEW</dd></div>
+<div><dt>Development environment</dt><dd>Linux, VS Code</dd></div></dl><p class="learning">Currently learning · Cadence OrCAD X and PSpice</p></div></section>
+<section id="contact" class="section" aria-labelledby="contact-title">
+<div class="section-title"><h2 id="contact-title">Get in touch</h2></div>
+<p>Feel free to reach out about engineering opportunities or any of my projects.</p>
+<div class="contact-links">
+<a href="https://www.linkedin.com/in/andreas-hoff-engineering/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+<a href="mailto:andreashoffwera@hotmail.com">Email <span aria-hidden="true">↗</span></a>
 </div>
-<div>
-<dt>IC design &amp; verification</dt>
-<dd>Xschem, Magic, ngspice, Netgen, KLayout</dd>
-</div>
-<div>
-<dt>FPGA design</dt>
-<dd>Intel Quartus, ModelSim, SignalTap</dd>
-</div>
-<div>
-<dt>Simulation &amp; control</dt>
-<dd>LTspice, Simulink, PSpice <em>(currently learning)</em>
-</dd>
-</div>
-<div>
-<dt>Power systems</dt>
-<dd>PowerWorld, Simulink (HVDC modeling)</dd>
-</div>
-<div>
-<dt>Robotics</dt>
-<dd>ROS 2</dd>
-</div>
-<div>
-<dt>Development</dt>
-<dd>Linux, VS Code</dd>
-</div>
-<div>
-<dt>PCB design</dt>
-<dd>Cadence OrCAD X <em>(currently learning)</em>
-</dd>
-</div>
-</dl></div></section>
-
+</section>
 <footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#home">Back to top ↑</a></footer>
 </main>
 <dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
