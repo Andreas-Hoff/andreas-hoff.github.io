@@ -1,81 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A calculator was built in VHDL and tested on an FPGA. Its control logic chained signed calculations and flagged results too large for the display.">
-<meta name="theme-color" content="#f6f7f5">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="A calculator was built in VHDL and tested on an FPGA. Its control logic chained signed calculations and flagged results too large for the display." name="description">
+<meta content="#f6f7f5" name="theme-color">
 <title>FPGA calculator in VHDL | Andreas Hoff</title>
 <link href="../style.css?v=6-1" rel="stylesheet">
-<link href="story.css?v=6-1" rel="stylesheet"></head>
+<link href="story.css?v=8-headings" rel="stylesheet"></head>
 <body class="project-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="shell header-inner">
-<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a>
-<nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+<a aria-label="Andreas Hoff — home" class="brand" href="../index.html#home"><span aria-hidden="true" class="brandmark">AH</span>Andreas Hoff</a>
+<nav aria-label="Main navigation" class="nav"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
-<main id="main" class="shell">
-
-<section id="projects" class="section"><div class="project-details">
-<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="digital"><div class="project-top">
+<main class="shell" id="main">
+<section class="section" id="projects"><div class="project-details">
+<a class="back-projects" href="../index.html#projects">← All projects</a><article class="project" id="digital"><div class="project-top">
 <div class="project-copy">
 <div class="project-label">Digital hardware · Group project · 2026</div>
-
 <h1>FPGA calculator in VHDL</h1>
-
 <h2 class="overview-title">Project overview</h2>
 <p class="project-desc">A modular calculator was designed in VHDL and implemented on an FPGA with a matrix keypad and a four-digit display.</p>
 <p class="approach">A state machine coordinated keypad input, signed arithmetic and display updates. It reused each result as the starting value for the next calculation.</p>
 <p class="approach">ModelSim simulations and SignalTap captures on the FPGA verified chained operations and display overflow handling.</p>
 </div>
-
-<figure class="artbox"><div class="rtl-board" aria-label="Calculator architecture: keypad input subsystem to central finite state machine and signed ALU, followed by BCD converter and display controller">
+<figure class="artbox"><div aria-label="Calculator architecture: keypad input subsystem to central finite state machine and signed ALU, followed by BCD converter and display controller" class="rtl-board">
 <div class="rtl-line"><div class="block">4 × 4 matrix keypad<small>Scan + keypress events</small>
 </div></div>
-<div class="down" aria-hidden="true">↓</div>
+<div aria-hidden="true" class="down">↓</div>
 <div class="rtl-line">
 <div class="block core">Calculator core<small>FSM · Operand registers</small>
 </div>
-<span class="side-arrow" aria-hidden="true">↔</span><div class="block">Signed ALU<small>16-bit arithmetic</small>
+<span aria-hidden="true" class="side-arrow">↔</span><div class="block">Signed ALU<small>16-bit arithmetic</small>
 </div>
 </div>
-<div class="down" aria-hidden="true">↓</div>
+<div aria-hidden="true" class="down">↓</div>
 <div class="rtl-line">
 <div class="block">Binary-to-BCD<small>Double dabble</small>
 </div>
-<span class="side-arrow" aria-hidden="true">→</span><div class="block">Display controller<small>Four-digit 7-segment</small>
+<span aria-hidden="true" class="side-arrow">→</span><div class="block">Display controller<small>Four-digit 7-segment</small>
 </div>
 </div>
 </div>
 <figcaption class="art-caption">Simplified system architecture, redrawn from final VHDL implementation.</figcaption></figure>
 </div>
-
-
-<h2 class="results-title">Key results</h2>
-<dl class="results"><div><dt>Signed arithmetic</dt><dd>16 bits</dd></div><div><dt>Display capacity</dt><dd>4 digits</dd></div><div><dt>Hardware test</dt><dd>Display limit flagged</dd></div></dl>
 <div class="story">
-<nav class="route" aria-label="Project sections">
-<a href="#step-1"><b>01</b> Design</a>
-<a href="#step-2"><b>02</b> Implementation</a>
-<a href="#step-3"><b>03</b> Verification</a>
+<nav aria-label="Project sections" class="route">
+<a href="#step-1"><b>01</b> Digital architecture</a>
+<a href="#step-2"><b>02</b> VHDL integration</a>
+<a href="#step-3"><b>03</b> Simulation &amp; hardware testing</a>
 </nav>
 <section class="step" id="step-1">
-<h2><span>01</span> Design</h2>
-<h3 class="topic">From keypad to display</h3><div class="stack">
+<h2><span>01</span> Digital architecture</h2>
+<div class="stack">
 <div class="explain">
-<p>A scanner read the 4 × 4 keypad and detected new presses so that holding a key would not enter the same digit repeatedly. A state machine stored the operands and selected addition or subtraction.</p>
-<p>The 16-bit arithmetic unit could represent values beyond the four-digit display range. A binary-to-decimal converter prepared the digits for display, while separate logic flagged results that would not fit.</p></div>
-<div class="evidence"></div></div></section>
+<p>The calculator was divided into VHDL modules for a 4 × 4 keypad, a finite state machine, a signed 16-bit arithmetic logic unit, binary-to-BCD conversion and a multiplexed four-digit display.</p>
+<p>The input subsystem detected new key presses; the controller stored operands, selected addition or subtraction, and reused each result in the next operation. Separate logic detected values outside the display range.</p>
+</div>
+</div></section>
 <section class="step" id="step-2">
-<h2><span>02</span> Implementation</h2>
-<h3 class="topic">Chaining calculations in VHDL</h3><div class="split">
+<h2><span>02</span> VHDL integration</h2>
+<div class="stack">
 <div class="explain">
-<p>The calculator stored each result as the first operand for the next operation. The test sequence started with 5 − 6 to check negative results. Each subsequent operation used the previous answer. This tested whether the state machine kept the correct signed value between operations.</p>
-<p>The final sum, 10,040, fits in the arithmetic unit but needs five digits. The error flag indicated that it could not be displayed.</p></div>
+<p>The modules were integrated in a top-level VHDL entity in Intel Quartus. The double-dabble converter converted binary results to decimal digits, and the display controller refreshed the seven-segment digits.</p>
+</div>
+</div></section>
+<section class="step" id="step-3">
+<h2><span>03</span> Simulation &amp; hardware testing</h2>
+<div class="split">
+<div class="explain">
+<p>ModelSim verified logical behaviour with simulated keypad events. SignalTap captured internal signals on the programmed FPGA during the same type of operations at 50 MHz, allowing state transitions and results to be checked against the expected behaviour.</p>
+<p>The chained arithmetic test checked signed results, operand storage and the error flag for values requiring more than four digits.</p>
+</div>
 <div class="evidence"><table class="test-table">
 <thead><tr>
 <th>Operation</th>
-<th>Observed output</th>
+<th>Observed arithmetic result / status</th>
 </tr></thead>
 <tbody>
 <tr>
@@ -95,31 +96,21 @@
 <td>10040 · Err asserted</td>
 </tr>
 </tbody>
-</table></div></div></section>
-<section class="step" id="step-3">
-<h2><span>03</span> Verification</h2>
-<h3 class="topic">Comparing simulation and FPGA traces</h3><div class="stack">
-<div class="explain">
-<p>ModelSim simulated keypad events and the resulting state changes. After programming the FPGA, SignalTap captured internal signals while the calculator ran at 50 MHz. The traces show the two stages of verification.</p></div>
-<div class="evidence">
-<figure class="full-wave"><button class="image-button zoom" type="button" data-caption="ModelSim: simulated keypresses drive the calculator FSM and BCD output." aria-label="Enlarge ModelSim simulation waveform"><img src="../images/digital-04.png" alt="Actual ModelSim waveform showing keypad events and calculator signals"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">ModelSim verification waveform from the team report.</figcaption></figure>
-<figure class="full-wave"><button class="image-button zoom" type="button" data-caption="SignalTap: internal FPGA signals while performing a chained calculation." aria-label="Enlarge SignalTap hardware verification waveform"><img src="../images/digital-05.png" alt="Actual SignalTap capture of the FPGA calculator operating on hardware"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">SignalTap on-hardware capture.</figcaption></figure></div></div></section>
+</table></div></div><div class="stack supporting-evidence"><div class="evidence">
+<figure class="full-wave"><button aria-label="Enlarge ModelSim simulation waveform" class="image-button zoom" data-caption="ModelSim: simulated keypresses drive the calculator FSM and BCD output." type="button"><img alt="Actual ModelSim waveform showing keypad events and calculator signals" src="../images/digital-04.png"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">ModelSim verification waveform from the team report.</figcaption></figure>
+<figure class="full-wave"><button aria-label="Enlarge SignalTap hardware verification waveform" class="image-button zoom" data-caption="SignalTap: internal FPGA signals while performing a chained calculation." type="button"><img alt="Actual SignalTap capture of the FPGA calculator operating on hardware" src="../images/digital-05.png"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">SignalTap on-hardware capture.</figcaption></figure></div></div></section>
 <aside class="closing">
 <h2>Outcome &amp; limitations</h2>
-<p>The hardware supported chained addition and subtraction with signed results. The final test demonstrated the distinction between the range of the arithmetic unit and the capacity of the display.</p></aside>
-<div class="references">
-<h2>Documentation</h2>
-<p><b>Tools &amp; methods</b> VHDL · Intel Quartus · ModelSim · SignalTap · FPGA</p>
-<p class="source">Digital Electronics Design with VHDL (1FA362), calculator project report, December 2026.</p></div></div></article><nav class="browse" aria-label="Browse projects"><a href="../index.html#projects">← All projects</a><a href="inverter.html"><small>Next project</small>Single-phase full-bridge inverter →</a></nav>
+<p>The FPGA supported chained signed addition and subtraction. The final result, 10,040, was valid for the arithmetic unit but correctly triggered display overflow.</p></aside>
+</div></article><nav aria-label="Browse projects" class="browse"><a href="../index.html#projects">← All projects</a><a href="inverter.html"><small>Next project</small>Single-phase full-bridge inverter →</a></nav>
 </div></section>
 <footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
 </main>
-<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
-
+<dialog aria-labelledby="figure-title" id="figure-dialog"><div class="dialog-head">
 <p id="figure-title">Project figure</p>
-<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+<button aria-label="Close enlarged figure" class="close" id="close-dialog" type="button">Close ×</button>
 </div>
-<img class="dialog-image" id="large-image" alt="">
+<img alt="" class="dialog-image" id="large-image">
 <p class="dialog-caption" id="dialog-caption"></p></dialog>
 <script src="../script.js?v=6-1"></script>
 </body>

@@ -1,98 +1,91 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Two algorithms were developed in Python and tested on a ROSbot XL. One regulated speed using PID control. The other used LiDAR to avoid obstacles.">
-<meta name="theme-color" content="#f6f7f5">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="Two algorithms were developed in Python and tested on a ROSbot XL. One regulated speed using PID control. The other used LiDAR to avoid obstacles." name="description">
+<meta content="#f6f7f5" name="theme-color">
 <title>Mobile robot control | Andreas Hoff</title>
 <link href="../style.css?v=6-1" rel="stylesheet">
-<link href="story.css?v=6-1" rel="stylesheet"></head>
+<link href="story.css?v=8-headings" rel="stylesheet"></head>
 <body class="project-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="shell header-inner">
-<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a>
-<nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+<a aria-label="Andreas Hoff — home" class="brand" href="../index.html#home"><span aria-hidden="true" class="brandmark">AH</span>Andreas Hoff</a>
+<nav aria-label="Main navigation" class="nav"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
-<main id="main" class="shell">
-
-<section id="projects" class="section"><div class="project-details">
-<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="robotics">
+<main class="shell" id="main">
+<section class="section" id="projects"><div class="project-details">
+<a class="back-projects" href="../index.html#projects">← All projects</a><article class="project" id="robotics">
 <div class="project-top">
-  <div class="project-copy">
-    <div class="project-label">Bachelor’s thesis · Group project · 2025</div>
-    
+<div class="project-copy">
+<div class="project-label">Bachelor’s thesis · Group project · 2025</div>
 <h1>Mobile robot control</h1>
-    
 <h2 class="overview-title">Project overview</h2>
 <p class="project-desc">Two algorithms were developed in Python and implemented as separate ROS 2 nodes for a ROSbot XL mobile robot.</p>
 <p class="approach">The first used PID control and wheel odometry to regulate linear and angular velocity. The second used LiDAR measurements to detect obstacles and steer towards open space.</p>
 <p class="approach">Both algorithms were tested on the physical robot through speed changes and indoor obstacle avoidance trials.</p>
 </div>
-  
-<figure class="artbox"><button class="image-button zoom robot-photo" type="button" aria-label="Enlarge assembled ROSbot XL robot photo" data-caption="The assembled ROSbot XL with mecanum wheels, LiDAR and mounted robotic arm, from the thesis cover."><img src="../images/robotics-01.jpg" alt="Assembled ROSbot XL with LiDAR and mounted robotic arm"><span class="view-hint">Enlarge ↗</span></button><figcaption class="art-caption">The ROSbot XL test platform. The laser scanner sits above the wheels.</figcaption></figure>
+<figure class="artbox"><button aria-label="Enlarge assembled ROSbot XL robot photo" class="image-button zoom robot-photo" data-caption="The assembled ROSbot XL with mecanum wheels, LiDAR and mounted robotic arm, from the thesis cover." type="button"><img alt="Assembled ROSbot XL with LiDAR and mounted robotic arm" src="../images/robotics-01.jpg"><span class="view-hint">Enlarge ↗</span></button><figcaption class="art-caption">The ROSbot XL test platform. The laser scanner sits above the wheels.</figcaption></figure>
 </div>
-
-
-<h2 class="results-title">Key results</h2>
-<dl class="results"><div><dt>Speed test target</dt><dd>0.6 m/s</dd></div><div><dt>Forward scan</dt><dd>180°</dd></div><div><dt>Navigation</dt><dd>Reactive avoidance</dd></div></dl>
 <div class="story">
-<nav class="route" aria-label="Project sections">
-<a href="#step-1"><b>01</b> Design</a>
-<a href="#step-2"><b>02</b> Implementation</a>
-<a href="#step-3"><b>03</b> Verification</a>
+<nav aria-label="Project sections" class="route">
+<a href="#step-1"><b>01</b> Robot setup &amp; integration</a>
+<a href="#step-2"><b>02</b> PID velocity control</a>
+<a href="#step-3"><b>03</b> LiDAR-based obstacle avoidance</a>
 </nav>
 <section class="step" id="step-1">
-<h2><span>01</span> Design</h2>
-<h3 class="topic">Closing the speed control loop</h3><div class="split">
+<h2><span>01</span> Robot setup &amp; integration</h2>
+<div class="stack">
 <div class="explain">
-<p>A command tells the robot how fast to move. Wheel odometry estimates how fast it actually moves. A Python node in ROS 2 compared these values and corrected the command sent to the motors.</p>
-<p>Two proportional–integral–derivative (PID) controllers handled different kinds of motion. One adjusted forward speed and the other adjusted the rate of turning.</p></div>
-<div class="evidence"><div class="pid-flow" aria-label="Target velocity and odometry feedback feed the PID controller, whose output is sent to the mobile platform">
-        <div class="block">Velocity reference<small>/cmd_vel_raw</small>
+<p>The ROSbot XL was assembled with its LiDAR and OpenManipulator-X arm. Linux networking, SSH, firmware and ROS 2 drivers were configured.</p>
+<p>Manual driving was established through keyboard commands and a wireless gamepad before implementing the two control algorithms.</p>
 </div>
-        <div class="down" aria-hidden="true">↓</div>
-        <div class="block pid-core">PID controller<small>Linear &amp; angular velocity</small>
-</div>
-        <div class="down" aria-hidden="true">↓</div>
-        <div class="block">ROSbot XL base controller<small>/cmd_vel</small>
-</div>
-        <div class="pid-feedback">↳ Odometry feedback to PID controller</div>
-      </div></div></div></section>
+</div></section>
 <section class="step" id="step-2">
-<h2><span>02</span> Implementation</h2>
-<h3 class="topic">Running two controller configurations</h3><div class="stack">
+<h2><span>02</span> PID velocity control</h2>
+<div class="split">
 <div class="explain">
-<p>The ROS 2 speed controller ran with two sets of gains on the same ROSbot XL. To compare two controller settings under the same conditions, the target forward speed jumped from rest to 0.6 m/s and later returned to zero. The first trial used only proportional feedback. The second used all three PID terms.</p></div>
-<div class="evidence">
+<p>A Python node implemented numerical PID control for linear and angular velocity using wheel odometry. Reference and output topics were separated to avoid conflicting publishers; measured velocity feedback then allowed the gains to be tuned on the robot.</p>
+<p>Velocity references and odometry were recorded with ros2 bag to compare controller gains. The plots show a 0.6 m/s reference step with proportional-only control and with retuned PID control.</p>
+</div>
+<div class="evidence"><div aria-label="Target velocity and odometry feedback feed the PID controller, whose output is sent to the mobile platform" class="pid-flow">
+<div class="block">Velocity reference<small>/cmd_vel_raw</small>
+</div>
+<div aria-hidden="true" class="down">↓</div>
+<div class="block pid-core">PID controller<small>Linear &amp; angular velocity</small>
+</div>
+<div aria-hidden="true" class="down">↓</div>
+<div class="block">ROSbot XL base controller<small>/cmd_vel</small>
+</div>
+<div class="pid-feedback">↳ Odometry feedback to PID controller</div>
+</div></div></div><div class="stack supporting-evidence"><div class="evidence">
 <div class="pair">
-<figure><button class="image-button zoom pid-plot" type="button" aria-label="Enlarge measured proportional-only step response" data-caption="Figure 7: proportional control, Kp = 1, Ki = 0, Kd = 0; target velocity 0.6 m/s."><img src="../images/robotics-12.png" alt="Measured proportional-only step response at 0.6 metres per second, with persistent oscillations"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">P-only control: Kp = 1, Ki = 0, Kd = 0.</figcaption></figure>
-<figure><button class="image-button zoom pid-plot" type="button" aria-label="Enlarge measured PID step response" data-caption="Figure 8: PID control, Kp = 1.8, Ki = 0.9, Kd = 0.9; target velocity 0.6 m/s."><img src="../images/robotics-13.png" alt="Measured PID step response at 0.6 metres per second, with reduced steady-state oscillations"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">PID control: Kp = 1.8, Ki = 0.9, Kd = 0.9.</figcaption></figure></div>
-<p class="reading">With proportional control alone, the robot reached speed sooner but kept oscillating. Adding integral and derivative action and retuning the gains reduced those oscillations. The trade-off was a slower rise and a small disturbance when the robot stopped.</p></div></div></section>
+<figure><button aria-label="Enlarge measured proportional-only step response" class="image-button zoom pid-plot" data-caption="Figure 7: proportional control, Kp = 1, Ki = 0, Kd = 0; target velocity 0.6 m/s." type="button"><img alt="Measured proportional-only step response at 0.6 metres per second, with persistent oscillations" src="../images/robotics-12.png"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">P-only control: Kp = 1, Ki = 0, Kd = 0.</figcaption></figure>
+<figure><button aria-label="Enlarge measured PID step response" class="image-button zoom pid-plot" data-caption="Figure 8: PID control, Kp = 1.8, Ki = 0.9, Kd = 0.9; target velocity 0.6 m/s." type="button"><img alt="Measured PID step response at 0.6 metres per second, with reduced steady-state oscillations" src="../images/robotics-13.png"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">PID control: Kp = 1.8, Ki = 0.9, Kd = 0.9.</figcaption></figure></div>
+<p class="reading">The retuned PID controller reduced steady-state oscillations, but had a longer rise time and a small transient when the reference returned to zero.</p></div></div></section>
 <section class="step" id="step-3">
-<h2><span>03</span> Verification</h2>
-<h3 class="topic">Testing obstacle avoidance indoors</h3><div class="split">
+<h2><span>03</span> LiDAR-based obstacle avoidance</h2>
+<div class="split">
 <div class="explain">
-<p>In autonomous mode, a separate ROS 2 node used LiDAR to choose a direction. The first version checked only three directions, so an obstacle between those readings could go unnoticed.</p>
-<p>The revised algorithm scanned the full 180° in front of the robot. It slowed near obstacles and turned towards the side with more room. If the path was blocked on both sides, the robot could reverse to reposition.</p></div>
-<div class="evidence"><video class="robot-video" controls playsinline preload="none" poster="../images/robotics-14.jpg" aria-label="Mobile robot autonomous driving demonstration"><source src="../videos/robot-obstacle-avoidance.mp4" type="video/mp4"><a href="../videos/robot-obstacle-avoidance.mp4">View video</a></video>
+<p>A separate Python ROS 2 node read LiDAR scan data and generated velocity commands. The first version stopped when an obstacle was detected at one of three sampled directions. Detection was expanded to a 180° forward region to cover obstacles between these directions.</p>
+<p>The algorithm was developed into a state machine with forward, obstacle-avoidance and reverse states. It compared clearance on each side, turned away from obstacles or towards the more open side, and reversed if surrounded. A dynamic speed function reduced forward speed as the robot approached obstacles.</p>
+<p>Indoor driving trials tested the revised LiDAR algorithm. The robot could generally slow down, steer around obstacles and reposition when blocked.</p>
+</div>
+<div class="evidence"><video aria-label="Mobile robot autonomous driving demonstration" class="robot-video" controls="" playsinline="" poster="../images/robotics-14.jpg" preload="none"><source src="../videos/robot-obstacle-avoidance.mp4" type="video/mp4"></source><a href="../videos/robot-obstacle-avoidance.mp4">View video</a></video>
 <p class="reading">Indoor test of the obstacle avoidance algorithm on the ROSbot XL.</p></div></div></section>
 <aside class="closing">
 <h2>Outcome &amp; limitations</h2>
-<p>The robot supported wireless control and autonomous obstacle avoidance indoors. It could still collide while reversing because of rear blind spots. Navigation remained reactive, without mapping or a destination planner. Software compatibility issues also prevented operation of the mounted arm.</p></aside>
-<div class="references">
-<h2>Documentation</h2>
-<p><b>Tools &amp; methods</b> ROS 2 Humble · Python · Linux · PID · LiDAR · Odometry</p>
-<p class="source"><a href="https://urn.kb.se/resolve?urn=urn:nbn:se:uu:diva-560799">Read the thesis on DiVA ↗</a> · Uppsala University · 15 ECTS · June 2025</p></div></div></article><nav class="browse" aria-label="Browse projects"><a href="../index.html#projects">← All projects</a><a href="communications.html"><small>Next project</small>Sending audio over a digital link →</a></nav>
+<p>The PID test showed reduced steady-state oscillations, at the cost of a longer rise time. Obstacle avoidance enabled basic reactive navigation, but excessive turns and rear blind spots remained. Wall following, mapping, position-based navigation and operation of the mounted arm were not achieved.</p></aside>
+</div></article><nav aria-label="Browse projects" class="browse"><a href="../index.html#projects">← All projects</a><a href="communications.html"><small>Next project</small>Sending audio over a digital link →</a></nav>
 </div></section>
 <footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
 </main>
-<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
-
+<dialog aria-labelledby="figure-title" id="figure-dialog"><div class="dialog-head">
 <p id="figure-title">Project figure</p>
-<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+<button aria-label="Close enlarged figure" class="close" id="close-dialog" type="button">Close ×</button>
 </div>
-<img class="dialog-image" id="large-image" alt="">
+<img alt="" class="dialog-image" id="large-image">
 <p class="dialog-caption" id="dialog-caption"></p></dialog>
 <script src="../script.js?v=6-1"></script>
 </body>

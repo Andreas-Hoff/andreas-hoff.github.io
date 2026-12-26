@@ -68,3 +68,102 @@
  .project .results-title{padding:18px 20px 0}
  .project .results{padding-top:4px}
 }
+
+
+/* A consistent editorial layout for the technical project articles.
+   The homepage is intentionally unaffected. */
+.project-page main.shell {
+  max-width: 1160px;
+}
+.project-page .project {
+  --article-inset: clamp(24px, 4vw, 52px);
+}
+.project-page .project-top {
+  padding: clamp(28px, 3.5vw, 44px) var(--article-inset);
+  align-items: start;
+  column-gap: clamp(24px, 3.8vw, 52px);
+}
+.project-page .project-copy {
+  align-self: center;
+  min-width: 0;
+}
+.project-page .project-copy p {
+  max-width: 64ch;
+}
+.project-page .story {
+  --pad: var(--article-inset);
+}
+.project-page .step {
+  padding-block: 34px;
+}
+.project-page .step .topic {
+  margin-bottom: 20px;
+}
+.project-page .step .split {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  column-gap: clamp(28px, 3.8vw, 54px);
+  align-items: start;
+}
+.project-page .step .explain,
+.project-page .step .evidence {
+  min-width: 0;
+}
+.project-page .story .explain p {
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+.project-page .story .explain p + p {
+  margin-top: 14px;
+}
+.project-page .story .stack .explain,
+.project-page .closing p {
+  max-width: 76ch;
+}
+.project-page .story .stack .explain + .evidence {
+  margin-top: 24px;
+}
+.project-page .story .stack .pair,
+.project-page .story .stack .audio-grid {
+  margin-top: 0;
+}
+.project-page .story .stack .audio-grid + .pair {
+  margin-top: 22px;
+}
+.project-page .story .stack .full-wave:first-child {
+  margin-top: 0;
+}
+.project-page .story .split .evidence .reading {
+  margin-top: 10px;
+}
+.project-page .closing {
+  padding-block: 30px;
+}
+@media (max-width: 850px) {
+  .project-page .project {
+    --article-inset: clamp(20px, 4vw, 32px);
+  }
+  .project-page .step { padding-block: 26px; }
+  .project-page .step .split {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+  }
+  .project-page .project-top {
+    row-gap: 22px;
+  }
+  .project-page .step .topic { margin-bottom: 16px; }
+}
+
+
+/* Descriptive section headings replace the former two-level heading pattern. */
+.project-page .step > h2 {
+  margin-bottom: 22px;
+}
+.project-page .step h2 span, .project-page .route b {
+  flex-shrink: 0;
+}
+.project-page .step > .supporting-evidence {
+  margin-top: 24px;
+}
+@media (max-width: 850px) {
+  .project-page .step > h2 { margin-bottom: 18px; }
+}

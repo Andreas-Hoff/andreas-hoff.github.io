@@ -1,55 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A two-transistor CMOS divider was designed and laid out in SKY130. Post-layout simulations confirmed that it met all three targets at nominal conditions.">
-<meta name="theme-color" content="#f6f7f5">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="A two-transistor CMOS divider was designed and laid out in SKY130. Post-layout simulations confirmed that it met all three targets at nominal conditions." name="description">
+<meta content="#f6f7f5" name="theme-color">
 <title>NMOS voltage divider | Andreas Hoff</title>
 <link href="../style.css?v=6-1" rel="stylesheet">
-<link href="story.css?v=6-1" rel="stylesheet"></head>
+<link href="story.css?v=8-headings" rel="stylesheet"></head>
 <body class="project-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="shell header-inner">
-<a href="../index.html#home" class="brand" aria-label="Andreas Hoff — home"><span class="brandmark" aria-hidden="true">AH</span>Andreas Hoff</a>
-<nav class="nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+<a aria-label="Andreas Hoff — home" class="brand" href="../index.html#home"><span aria-hidden="true" class="brandmark">AH</span>Andreas Hoff</a>
+<nav aria-label="Main navigation" class="nav"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
-<main id="main" class="shell">
-
-<section id="projects" class="section"><div class="project-details">
-<a href="../index.html#projects" class="back-projects">← All projects</a><article class="project" id="analog"><div class="project-top">
+<main class="shell" id="main">
+<section class="section" id="projects"><div class="project-details">
+<a class="back-projects" href="../index.html#projects">← All projects</a><article class="project" id="analog"><div class="project-top">
 <div class="project-copy">
 <div class="project-label">Analog IC design · Individual project · 2026</div>
-
 <h1>NMOS voltage divider</h1>
-
 <h2 class="overview-title">Project overview</h2>
 <p class="project-desc">A voltage divider was designed using two NMOS transistors and implemented as a custom layout in the SKY130 process.</p>
 <p class="approach">The two transistors were sized to halve a 1.8 V input within 1% of the target voltage. The design also had to stay below 50 µW and deliver at least 50 MHz of bandwidth with a 1 pF load.</p>
 <p class="approach">Layout checks and simulations before and after parasitic extraction showed how the physical layout affected performance.</p>
 </div>
-
 <figure class="artbox"><div class="analog-fig">
-<button type="button" class="zoom" data-caption="Magic: transistor regions and local metal routing." aria-label="Enlarge local CMOS layout"><img src="../images/analog-02.png" alt="Magic layout of the two NMOS devices and routing"><span class="view-hint">Enlarge ↗</span></button><button type="button" class="pads zoom" data-caption="KLayout: complete GDS layout with three bond pads." aria-label="Enlarge GDS layout with bond pads"><img src="../images/analog-10.png" alt="Complete GDS layout with three bond pads for IN, OUT and GND"><span class="view-hint">Enlarge ↗</span></button>
+<button aria-label="Enlarge local CMOS layout" class="zoom" data-caption="Magic: transistor regions and local metal routing." type="button"><img alt="Magic layout of the two NMOS devices and routing" src="../images/analog-02.png"><span class="view-hint">Enlarge ↗</span></button><button aria-label="Enlarge GDS layout with bond pads" class="pads zoom" data-caption="KLayout: complete GDS layout with three bond pads." type="button"><img alt="Complete GDS layout with three bond pads for IN, OUT and GND" src="../images/analog-10.png"><span class="view-hint">Enlarge ↗</span></button>
 </div>
 <figcaption class="art-caption">Local transistor layout and complete GDS with bond pads.</figcaption></figure>
 </div>
-
-
-<h2 class="results-title">Key results</h2>
-<dl class="results"><div><dt>Schematic bandwidth</dt><dd>73.43 MHz</dd></div><div><dt>Post-layout bandwidth</dt><dd>68.86 MHz</dd></div><div><dt>Layout verification</dt><dd>DRC &amp; LVS passed</dd></div></dl>
 <div class="story">
-<nav class="route" aria-label="Project sections">
-<a href="#step-1"><b>01</b> Design</a>
-<a href="#step-2"><b>02</b> Implementation</a>
-<a href="#step-3"><b>03</b> Verification</a>
+<nav aria-label="Project sections" class="route">
+<a href="#step-1"><b>01</b> Circuit design &amp; simulation</a>
+<a href="#step-2"><b>02</b> Physical layout &amp; extraction</a>
+<a href="#step-3"><b>03</b> Post-layout verification</a>
 </nav>
 <section class="step" id="step-1">
-<h2><span>01</span> Design</h2>
-<h3 class="topic">Sizing the NMOS transistors</h3><div class="split">
+<h2><span>01</span> Circuit design &amp; simulation</h2>
+<div class="split">
 <div class="explain">
-<p>Two equal devices would not split the voltage evenly. The body effect raises the threshold voltage of the upper transistor. Increasing its width to 7.5 µm, compared with 2 µm for the lower device, compensated for that difference.</p>
-<p>Both devices used a channel length of 1 µm. The table shows the simulated circuit before layout at 1.8 V and 27 °C.</p></div>
+<p>Two diode-connected NMOS transistors were sized to compensate for the body effect: widths of 7.5 µm and 2 µm, both with a channel length of 1 µm.</p>
+<p>The Xschem schematic was simulated in ngspice using DC and AC analyses to assess output accuracy, power and bandwidth. Process, voltage and temperature (PVT) sweeps tested robustness. The table shows pre-layout results at 1.8 V and 27 °C.</p>
+</div>
 <div class="evidence"><table class="test-table">
 <thead><tr>
 <th>Metric</th>
@@ -76,36 +69,35 @@
 </table>
 <p class="reading">All three specifications were met at the nominal operating point.</p></div></div></section>
 <section class="step" id="step-2">
-<h2><span>02</span> Implementation</h2>
-<h3 class="topic">Routing and checking the SKY130 layout</h3><div class="split">
+<h2><span>02</span> Physical layout &amp; extraction</h2>
+<div class="split">
 <div class="explain">
-<p>The SKY130 layout used two local metal layers, with vias connecting the circuit to the bond pads. Design rule checks found no violations. A layout-versus-schematic check confirmed that the physical connections matched the circuit diagram.</p></div>
+<p>A full-custom SKY130 layout was created in Magic, including two local metal layers, via stacks and three bond pads. Design rule checking (DRC) found no violations; Netgen confirmed layout-versus-schematic (LVS) consistency.</p>
+<p>The circuit was extracted with parasitic resistance and capacitance, connected to a separate Xschem testbench, and exported as a GDS file for visual verification in KLayout.</p>
+</div>
 <div class="evidence">
-<figure><button class="image-button zoom schematic-view" type="button" aria-label="Enlarge circuit diagram" data-caption="The output is the node between the two NMOS devices."><img src="../images/analog-03.png" alt="Two diode-connected NMOS devices in series"></button><figcaption>OUT sits between the two transistors.</figcaption></figure></div></div></section>
+<figure><button aria-label="Enlarge circuit diagram" class="image-button zoom schematic-view" data-caption="The output is the node between the two NMOS devices." type="button"><img alt="Two diode-connected NMOS devices in series" src="../images/analog-03.png"></button><figcaption>OUT sits between the two transistors.</figcaption></figure></div></div></section>
 <section class="step" id="step-3">
-<h2><span>03</span> Verification</h2>
-<h3 class="topic">Comparing bandwidth before and after layout</h3><div class="split">
+<h2><span>03</span> Post-layout verification</h2>
+<div class="split">
 <div class="explain">
-<p>The metal traces add resistance and capacitance. Extracting these parasitics and repeating the frequency sweep showed how much speed the physical design lost.</p>
-<p>Bandwidth fell from 73.43 MHz to 68.86 MHz, a drop of about 6.2%. Post-layout power was 42.59 µW.</p></div>
+<p>DC, AC and PVT simulations were repeated with the extracted parasitics. At nominal conditions, bandwidth fell from 73.43 MHz to 68.86 MHz (6.2%), mainly due to added output capacitance.</p>
+<p>Post-layout power was 42.59 µW and output error was −0.126%; all three targets were still met.</p>
+</div>
 <div class="evidence">
-<figure><button class="image-button zoom" type="button" data-caption="Frequency response: pre-layout (red) and post-layout (blue)." aria-label="Enlarge AC response plot"><img src="../images/analog-11.png" alt="AC plot comparing simulated pre-layout and post-layout frequency response"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Frequency response — pre-layout (red), post-layout (blue).</figcaption></figure></div></div></section>
+<figure><button aria-label="Enlarge AC response plot" class="image-button zoom" data-caption="Frequency response: pre-layout (red) and post-layout (blue)." type="button"><img alt="AC plot comparing simulated pre-layout and post-layout frequency response" src="../images/analog-11.png"><span class="view-hint">Enlarge ↗</span></button><figcaption class="figure-caption">Frequency response — pre-layout (red), post-layout (blue).</figcaption></figure></div></div></section>
 <aside class="closing">
 <h2>Outcome &amp; limitations</h2>
-<p>The extracted circuit met all three targets under nominal conditions. Across the tested process, supply and temperature variations, some targets were missed. Supply changes had the largest effect on power and bandwidth, while temperature mainly affected divider accuracy.</p></aside>
-<div class="references">
-<h2>Documentation</h2>
-<p><b>Tools &amp; methods</b> Xschem · ngspice · Magic · Netgen · KLayout · SKY130</p>
-<p class="source">Analog CMOS IC Design project report (Uppsala University, December 2026). Figures and results from the report.</p></div></div></article><nav class="browse" aria-label="Browse projects"><a href="../index.html#projects">← All projects</a><a href="fpga.html"><small>Next project</small>FPGA calculator in VHDL →</a></nav>
+<p>Nominal specifications were satisfied in simulation and the layout passed verification. Some targets were missed under tested PVT variations. Supply changes mainly affected power and bandwidth, while temperature affected divider accuracy.</p></aside>
+</div></article><nav aria-label="Browse projects" class="browse"><a href="../index.html#projects">← All projects</a><a href="fpga.html"><small>Next project</small>FPGA calculator in VHDL →</a></nav>
 </div></section>
 <footer class="footer"><span><strong>Andreas Hoff</strong> · Electrical Engineering Portfolio</span><a href="#main">Back to top ↑</a></footer>
 </main>
-<dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head">
-
+<dialog aria-labelledby="figure-title" id="figure-dialog"><div class="dialog-head">
 <p id="figure-title">Project figure</p>
-<button class="close" type="button" id="close-dialog" aria-label="Close enlarged figure">Close ×</button>
+<button aria-label="Close enlarged figure" class="close" id="close-dialog" type="button">Close ×</button>
 </div>
-<img class="dialog-image" id="large-image" alt="">
+<img alt="" class="dialog-image" id="large-image">
 <p class="dialog-caption" id="dialog-caption"></p></dialog>
 <script src="../script.js?v=6-1"></script>
 </body>
